@@ -19,6 +19,24 @@ const STATUS = {
    stageDone = 済んだ段階の数（0〜5）、stageDoing = いま進めている段階の番号（0〜4、なしは -1） */
 const STEPS = ["台本", "音声", "組み立て", "限定公開・確認", "公開"];
 
+/* チャンネル（2026-11-30：3チャンネル管理に対応）。
+   話データの ch フィールドで区別する。ch が無い・不正な場合は east として扱う。 */
+const CHANNELS = {
+  east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#2563eb" },
+  fareast: { label: "Far East RADIO 045", bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626" },
+  cross:   { label: "EAST CROSS",         bg: "#ede9fe", fg: "#5b21b6", bar: "#7c3aed" }
+};
+const CHANNEL_ORDER = ["east", "fareast", "cross"];
+function channelOf(e) { return (e && CHANNELS[e.ch]) ? e.ch : "east"; }
+function channelChip(e) {
+  const c = CHANNELS[channelOf(e)];
+  return '<span class="chchip" style="background:' + c.bg + ";color:" + c.fg + '">' + c.label + "</span>";
+}
+function channelHead(key, count) {
+  const c = CHANNELS[key];
+  return '<div class="chhead" style="background:' + c.bg + ";color:" + c.fg + ";border-left:6px solid " + c.bar + '">' + c.label + (count != null ? "（" + count + "件）" : "") + "</div>";
+}
+
 /* 初期データ: アプリを初めて開いたときだけ入る。以後は本人の編集が正で、
    全件消しても入れ直さない（seeded フラグで管理）。 */
 const SEED_EPISODES = [
@@ -123,6 +141,29 @@ for (const e of store.episodes) {
   }
 }
 if (statusFixedEp02) saveStore(false);
+/* チャンネル欄の付け替え（2026-11-30）。ch を持たない既存データは全部イーストラジオ045。
+   それ以外の内容には一切触らない。 */
+let chFixed = false;
+for (const e of store.episodes) {
+  if (!CHANNELS[e.ch]) { e.ch = "east"; chFixed = true; }
+}
+if (chFixed) saveStore(false);
+/* Far East RADIO 045 第1話の追加（2026-11-30：19時に一般公開の予約済み）。
+   Far Eastの第1話が保存済みに無いときだけ足す。 */
+if (!store.episodes.some(e => channelOf(e) === "fareast" && Number(e.ep) === 1)) {
+  store.episodes.push(Object.assign({ id: uid() }, { ch: "fareast", ep: 1, title: "The Gracie Hunter: How a Pro Wrestler Beat a Revolution", date: "2026-11-30", time: "19:00", status: "unlisted", stageDone: 4, stageDoing: 4, url: "https://youtu.be/-JKMzLdF9cg", memo: "" }));
+  saveStore(false);
+}
+/* Far East 第1話の公開反映（2026-11-30 19:00を過ぎたら）。
+   追加した初期状態のままのときだけ付け替える。 */
+for (const e of store.episodes) {
+  if (channelOf(e) === "fareast" && Number(e.ep) === 1 &&
+      e.status === "unlisted" && Number(e.stageDone) === 4 &&
+      new Date() >= new Date("2026-11-30T19:00:00+09:00")) {
+    e.status = "published"; e.stageDone = 5; e.stageDoing = -1;
+    saveStore(false);
+  }
+}
 function saveStore(withSnapshot) {
   if (withSnapshot) {
     store.snapshots.push({ ts: new Date().toISOString(), data: JSON.stringify({ episodes: store.episodes }) });
@@ -203,7 +244,7 @@ function episodeCard(e, withSteps) {
   const st = statusOf(e);
   const published = e.status === "published";
   return '<div class="card ' + st.cls + '" data-ep="' + e.id + '">' +
-    '<div class="cardhead"><span class="epno">第' + esc(e.ep) + '話</span>' +
+    '<div class="cardhead">' + channelChip(e) + '<span class="epno">第' + esc(e.ep) + '話</span>' +
     '<span class="badge ' + st.cls + '">' + st.label + "</span></div>" +
     '<div class="title">' + esc(e.title) + "</div>" +
     '<div class="pubdate' + (published ? " actual" : "") + '"><span class="lbl">' + (published ? "公開日" : "公開予定日") + "</span>" + fmtShort(e.date, e.time) + "</div>" +
@@ -221,7 +262,18 @@ function renderList() {
   renderOverdueAlert();
   const box = document.getElementById("episodeList");
   const list = sortedEpisodes();
-  box.innerHTML = list.length ? list.map(e => episodeCard(e, false)).join("") : '<p class="muted">まだ話が登録されていません。「＋ 話を足す」から追加できます。</p>';
+  if (!list.length) {
+    box.innerHTML = '<p class="muted">まだ話が登録されていません。「＋ 話を足す」から追加できます。</p>';
+    return;
+  }
+  let html = "";
+  for (const key of CHANNEL_ORDER) {
+    const items = list.filter(e => channelOf(e) === key);
+    if (!items.length) continue;
+    html += channelHead(key, items.length);
+    html += items.map(e => episodeCard(e, false)).join("");
+  }
+  box.innerHTML = html;
   wireCards(box);
 }
 function renderOverdueAlert() {
@@ -231,7 +283,7 @@ function renderOverdueAlert() {
   if (!overdue.length) { el.style.display = "none"; el.innerHTML = ""; return; }
   el.style.display = "block";
   el.innerHTML = '<div class="od-title">公開予定日を過ぎているのに、まだ「公開済み」になっていない話が ' + overdue.length + " 件あります</div>" +
-    overdue.map(e => '<button type="button" data-od="' + e.id + '">第' + esc(e.ep) + "話 " + esc(e.title) + "（" + fmtShort(e.date, e.time) + "・" + statusOf(e).label + "）</button>").join("");
+    overdue.map(e => '<button type="button" data-od="' + e.id + '">' + CHANNELS[channelOf(e)].label + " 第" + esc(e.ep) + "話 " + esc(e.title) + "（" + fmtShort(e.date, e.time) + "・" + statusOf(e).label + "）</button>").join("");
   el.querySelectorAll("[data-od]").forEach(b => b.addEventListener("click", () => openForm(b.getAttribute("data-od"))));
 }
 
@@ -275,6 +327,11 @@ const PROD_CATEGORIES = {
 function prodCategoryOf(it) {
   return PROD_CATEGORIES[it.category] || { label: String(it.category || "その他"), bg: "#e5e7eb", fg: "#374151", bar: "#9ca3af" };
 }
+/* 制作予定のチャンネル（2026-11-30）。項目の channel（または ch）が無い場合はイーストラジオ045。 */
+function prodChannelOf(it) {
+  const v = it && (it.channel || it.ch);
+  return CHANNELS[v] ? v : "east";
+}
 function sortProdItems(items) {
   return items.slice().sort((a, b) =>
     (String(a.date || "") < String(b.date || "") ? -1 : String(a.date || "") > String(b.date || "") ? 1 : 0) ||
@@ -301,7 +358,15 @@ function renderProd(items, notice) {
     box.innerHTML = '<p class="muted">制作予定はまだ登録されていません。</p>';
     return;
   }
-  box.innerHTML = sortProdItems(items).map(prodItemHtml).join("");
+  const sorted = sortProdItems(items);
+  let html = "";
+  for (const key of CHANNEL_ORDER) {
+    const group = sorted.filter(it => prodChannelOf(it) === key);
+    if (!group.length) continue;
+    html += channelHead(key, group.length);
+    html += group.map(prodItemHtml).join("");
+  }
+  box.innerHTML = html;
 }
 async function loadProdSchedule() {
   const nbox = document.getElementById("prodNotice");
@@ -480,7 +545,8 @@ function openForm(id) {
   editingId = id;
   const e = id ? store.episodes.find(x => x.id === id) : null;
   document.getElementById("formTitle").textContent = e ? "話を直す" : "話を足す";
-  document.getElementById("fEp").value = e ? e.ep : nextEpNo();
+  document.getElementById("fChannel").value = e ? channelOf(e) : "east";
+  document.getElementById("fEp").value = e ? e.ep : nextEpNo("east");
   document.getElementById("fTitle").value = e ? e.title : "";
   document.getElementById("fDate").value = e ? e.date : toYMD(new Date());
   document.getElementById("fTime").value = e ? (e.time || "19:00") : "19:00";
@@ -492,9 +558,9 @@ function openForm(id) {
   document.getElementById("btnDelete").style.display = e ? "" : "none";
   show("scrForm");
 }
-function nextEpNo() {
+function nextEpNo(ch) {
   let mx = 0;
-  for (const e of store.episodes) mx = Math.max(mx, Number(e.ep) || 0);
+  for (const e of store.episodes) if (channelOf(e) === ch) mx = Math.max(mx, Number(e.ep) || 0);
   return mx + 1;
 }
 function submitForm() {
@@ -505,6 +571,7 @@ function submitForm() {
   if (!title) { alert("タイトルを入れてください"); return; }
   if (!date) { alert("公開予定日を選んでください"); return; }
   const data = {
+    ch: CHANNELS[document.getElementById("fChannel").value] ? document.getElementById("fChannel").value : "east",
     ep: ep, title: title, date: date,
     time: document.getElementById("fTime").value || "",
     status: document.getElementById("fStatus").value,
@@ -624,7 +691,7 @@ function normalizeEpisode(e) {
   }
   if (!Number.isFinite(stageDoing)) stageDoing = -1;
   return {
-    id: e.id || uid(), ep: Number(e.ep) || 0, title: String(e.title), date: String(e.date),
+    id: e.id || uid(), ch: CHANNELS[e.ch] ? e.ch : "east", ep: Number(e.ep) || 0, title: String(e.title), date: String(e.date),
     time: String(e.time || ""), status: status,
     stageDone: Math.min(5, Math.max(0, stageDone)), stageDoing: stageDoing,
     url: String(e.url || ""), memo: String(e.memo || "")
@@ -701,6 +768,9 @@ document.addEventListener("DOMContentLoaded", () => {
     renderIdeasKeySettings();
   });
   document.getElementById("btnAdd").addEventListener("click", () => openForm(null));
+  document.getElementById("fChannel").addEventListener("change", () => {
+    if (!editingId) document.getElementById("fEp").value = nextEpNo(document.getElementById("fChannel").value);
+  });
   document.getElementById("btnFormCancel").addEventListener("click", () => { editingId = null; showTab(currentTab); });
   document.getElementById("btnFormSave").addEventListener("click", submitForm);
   document.getElementById("btnDelete").addEventListener("click", deleteEditing);

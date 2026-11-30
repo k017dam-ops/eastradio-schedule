@@ -52,6 +52,9 @@ main{padding:12px;max-width:640px;margin:0 auto}
 .step.done{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
 .step.doing{background:#ea580c;border-color:#ea580c;color:#fff;font-weight:700}
 .step-arrow{color:#cbd5e1;font-size:11px}
+.chchip{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:700;white-space:nowrap}
+.chhead{font-size:16px;font-weight:700;border-radius:10px;padding:9px 12px;margin:18px 0 8px}
+.chhead:first-child{margin-top:2px}
 .grouphead{font-size:14px;font-weight:700;color:#1e3a4c;margin:16px 0 8px}
 .grouphead:first-child{margin-top:2px}
 .muted{color:#777;font-size:14px}
@@ -90,7 +93,7 @@ input[type=file]{display:none}
     <div class="toolbar row">
       <button id="btnAdd" class="primary">＋ 話を足す</button>
     </div>
-    <p class="muted">色は状態を表します。灰＝制作中、青＝組み立て完了、橙＝限定公開・確認待ち、緑＝公開済み。話を押すと詳細が見られます。</p>
+    <p class="muted">チャンネルごとに分けて表示しています。各話の左上の色は状態を表します。灰＝制作中、青＝組み立て完了、橙＝限定公開・確認待ち、緑＝公開済み。話を押すと詳細が見られます。</p>
   </section>
 
   <!-- 進行状況 -->
@@ -138,6 +141,12 @@ input[type=file]{display:none}
   <!-- 追加・編集 -->
   <section id="scrForm" class="screen" style="display:none">
     <h2 id="formTitle">話を足す</h2>
+    <label>チャンネル</label>
+    <select id="fChannel">
+      <option value="east">イーストラジオ045</option>
+      <option value="fareast">Far East RADIO 045</option>
+      <option value="cross">EAST CROSS</option>
+    </select>
     <label>話数（数字）</label>
     <input id="fEp" type="number" min="1" step="1" inputmode="numeric">
     <label>タイトル</label>
