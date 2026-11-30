@@ -164,6 +164,22 @@ for (const e of store.episodes) {
     saveStore(false);
   }
 }
+/* Far East RADIO 045 第2話の追加（2026-11-30：友の決定で12月3日19時に一般公開の予約）。
+   Far Eastの第2話が保存済みに無いときだけ足す。 */
+if (!store.episodes.some(e => channelOf(e) === "fareast" && Number(e.ep) === 2)) {
+  store.episodes.push(Object.assign({ id: uid() }, { ch: "fareast", ep: 2, title: "Before the UFC: The Birth of Pancrase", date: "2026-12-03", time: "19:00", status: "unlisted", stageDone: 4, stageDoing: 4, url: "https://youtu.be/391R934e2hs", memo: "" }));
+  saveStore(false);
+}
+/* Far East 第2話の公開反映（2026-12-03 19:00を過ぎたら）。
+   追加した初期状態のままのときだけ付け替える。 */
+for (const e of store.episodes) {
+  if (channelOf(e) === "fareast" && Number(e.ep) === 2 &&
+      e.status === "unlisted" && Number(e.stageDone) === 4 &&
+      new Date() >= new Date("2026-12-03T19:00:00+09:00")) {
+    e.status = "published"; e.stageDone = 5; e.stageDoing = -1;
+    saveStore(false);
+  }
+}
 function saveStore(withSnapshot) {
   if (withSnapshot) {
     store.snapshots.push({ ts: new Date().toISOString(), data: JSON.stringify({ episodes: store.episodes }) });
