@@ -1,149 +1,149 @@
 {
-  "episodes": [
-    {
-      "ch": "east",
-      "date": "2026-11-24",
-      "ep": 1,
-      "status": "published",
-      "time": "19:00",
-      "title": "顔には出さないけど、ゴリラーマンが好きだった。"
-    },
-    {
-      "ch": "east",
-      "date": "2026-11-27",
-      "ep": 2,
-      "status": "published",
-      "time": "19:00",
-      "title": "『青空』を、何度も巻き戻した"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-01",
-      "ep": 3,
-      "status": "unlisted",
-      "time": "19:00",
-      "title": "一番印象に残っている入場シーン"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-04",
-      "ep": 4,
-      "status": "assembled",
-      "time": "19:00",
-      "title": "主役じゃない男、青八木一"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-08",
-      "ep": 5,
-      "status": "assembled",
-      "time": "19:00",
-      "title": "僕が見てきた堀口恭司"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-11",
-      "ep": 6,
-      "status": "assembled",
-      "time": "19:00",
-      "title": "主人公らしくない主人公、戯言遣い"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-15",
-      "ep": 7,
-      "status": "unlisted",
-      "time": "19:00",
-      "title": "格闘技の果てに、範馬勇次郎はいるのか。"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-18",
-      "ep": 8,
-      "status": "audio",
-      "time": "19:00",
-      "title": "前田智徳という、未完の傑作。"
-    },
-    {
-      "ch": "east",
-      "date": "2026-12-22",
-      "ep": 9,
-      "status": "script_done",
-      "time": "19:00",
-      "title": "星新一が描いた未来に、僕らはいるのか。"
-    },
-    {
-      "ch": "east",
-      "date": null,
-      "ep": 10,
-      "status": "script_done",
-      "time": "",
-      "title": "人は、誰かに育てられていく。"
-    },
-    {
-      "ch": "fareast",
-      "date": "2026-11-30",
-      "ep": 1,
-      "status": "published",
-      "time": "19:00",
-      "title": "The Gracie Hunter: How a Pro Wrestler Beat a Revolution"
-    },
-    {
-      "ch": "fareast",
-      "date": "2026-12-03",
-      "ep": 2,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "Before the UFC: The Birth of Pancrase"
-    },
-    {
-      "ch": "fareast",
-      "date": "2026-12-07",
-      "ep": 3,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "Before Pancrase and the UFC: The Origins of Shooto"
-    },
-    {
-      "ch": "fareast",
-      "date": "2026-12-10",
-      "ep": 4,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
-    },
-    {
-      "ch": "fareast",
-      "date": null,
-      "ep": 5,
-      "status": "script_done",
-      "time": "",
-      "title": "The Kid Who Defied Size: Norifumi Yamamoto"
-    },
-    {
-      "ch": "fareast",
-      "date": "2026-12-17",
-      "ep": 6,
-      "status": "unlisted",
-      "time": "19:00",
-      "title": "Why Japan Watches Fights on New Year's Eve"
-    },
-    {
-      "ch": "shinen",
-      "date": "2026-12-02",
-      "ep": 1,
-      "status": "unlisted",
-      "time": "19:00",
-      "title": "正力松太郎――新聞、テレビ、野球、原子力をつないだ男"
-    },
-    {
-      "ch": "shinen",
-      "date": null,
-      "ep": 2,
-      "status": "audio",
-      "time": "",
-      "title": "総理大臣にならなかった権力者 ― 児玉誉士夫 ―"
-    }
-  ],
-  "updated": "2026-12-01T19:43:00+09:00"
+    "episodes": [
+        {
+            "ch": "east",
+            "date": "2026-11-24",
+            "ep": 1,
+            "status": "published",
+            "time": "19:00",
+            "title": "顔には出さないけど、ゴリラーマンが好きだった。"
+        },
+        {
+            "ch": "east",
+            "date": "2026-11-27",
+            "ep": 2,
+            "status": "published",
+            "time": "19:00",
+            "title": "『青空』を、何度も巻き戻した"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-01",
+            "ep": 3,
+            "status": "unlisted",
+            "time": "19:00",
+            "title": "一番印象に残っている入場シーン"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-04",
+            "ep": 4,
+            "status": "assembled",
+            "time": "19:00",
+            "title": "主役じゃない男、青八木一"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-08",
+            "ep": 5,
+            "status": "assembled",
+            "time": "19:00",
+            "title": "僕が見てきた堀口恭司"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-11",
+            "ep": 6,
+            "status": "assembled",
+            "time": "19:00",
+            "title": "主人公らしくない主人公、戯言遣い"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-15",
+            "ep": 7,
+            "status": "unlisted",
+            "time": "19:00",
+            "title": "格闘技の果てに、範馬勇次郎はいるのか。"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-18",
+            "ep": 8,
+            "status": "audio",
+            "time": "19:00",
+            "title": "前田智徳という、未完の傑作。"
+        },
+        {
+            "ch": "east",
+            "date": "2026-12-22",
+            "ep": 9,
+            "status": "script_done",
+            "time": "19:00",
+            "title": "星新一が描いた未来に、僕らはいるのか。"
+        },
+        {
+            "ch": "east",
+            "date": null,
+            "ep": 10,
+            "status": "script_done",
+            "time": "",
+            "title": "人は、誰かに育てられていく。"
+        },
+        {
+            "ch": "fareast",
+            "date": "2026-11-30",
+            "ep": 1,
+            "status": "published",
+            "time": "19:00",
+            "title": "The Gracie Hunter: How a Pro Wrestler Beat a Revolution"
+        },
+        {
+            "ch": "fareast",
+            "date": "2026-12-03",
+            "ep": 2,
+            "status": "scheduled",
+            "time": "19:00",
+            "title": "Before the UFC: The Birth of Pancrase"
+        },
+        {
+            "ch": "fareast",
+            "date": "2026-12-07",
+            "ep": 3,
+            "status": "scheduled",
+            "time": "19:00",
+            "title": "Before Pancrase and the UFC: The Origins of Shooto"
+        },
+        {
+            "ch": "fareast",
+            "date": "2026-12-10",
+            "ep": 4,
+            "status": "scheduled",
+            "time": "19:00",
+            "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
+        },
+        {
+            "ch": "fareast",
+            "date": null,
+            "ep": 5,
+            "status": "script_done",
+            "time": "",
+            "title": "The Kid Who Defied Size: Norifumi Yamamoto"
+        },
+        {
+            "ch": "fareast",
+            "date": "2026-12-17",
+            "ep": 6,
+            "status": "unlisted",
+            "time": "19:00",
+            "title": "Why Japan Watches Fights on New Year's Eve"
+        },
+        {
+            "ch": "shinen",
+            "date": "2026-12-02",
+            "ep": 1,
+            "status": "scheduled",
+            "time": "19:00",
+            "title": "正力松太郎――新聞、テレビ、野球、原子力をつないだ男"
+        },
+        {
+            "ch": "shinen",
+            "date": null,
+            "ep": 2,
+            "status": "audio",
+            "time": "",
+            "title": "総理大臣にならなかった権力者 ― 児玉誉士夫 ―"
+        }
+    ],
+    "updated": "2026-12-01T19:43:00+09:00"
 }
