@@ -20,10 +20,10 @@ const STATUSES = {
   unknown:        { label: "未確認",         dot: "#9ca3af" }
 };
 const CHANNELS = {
-  east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#2563eb" },
-  fareast: { label: "Far East RADIO 045", bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626" },
-  shinen:  { label: "深淵の系譜",         bg: "#e8e3d8", fg: "#4a3f2a", bar: "#8a6d3b" },
-  cross:   { label: "EAST CROSS",         bg: "#ede9fe", fg: "#5b21b6", bar: "#7c3aed" }
+  east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#2563eb", sub: "日本語 ・ 火曜／金曜 19:00" },
+  fareast: { label: "Far East RADIO 045", bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", sub: "英語 ・ 月曜／木曜 19:00" },
+  shinen:  { label: "深淵の系譜",         bg: "#e8e3d8", fg: "#4a3f2a", bar: "#8a6d3b", sub: "歴史ドキュメンタリー" },
+  cross:   { label: "EAST CROSS",         bg: "#ede9fe", fg: "#5b21b6", bar: "#7c3aed", sub: "準備中" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross"];
 const STATUS_CACHE_LS = "eastradio-schedule-status-cache";
@@ -35,7 +35,8 @@ function fmtDate(ymd) {
   if (!ymd) return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ymd));
   if (!m) return null;
-  return Number(m[2]) + "/" + Number(m[3]);
+  const dow = "日月火水木金土"[new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay()];
+  return Number(m[2]) + "/" + Number(m[3]) + "(" + dow + ")";
 }
 function fmtUpdated(iso) {
   const d = new Date(iso || "");
@@ -91,22 +92,30 @@ function renderBoard(data, notice) {
     upd.textContent = "";
     return;
   }
+  /* 公開済みは一覧に出さない（2026-12-01 運用ルール：履歴として status.json に残し、画面には表示しない）。 */
+  const publishedCount = items.filter(e => e && e.status === "published").length;
+  const visible = items.filter(e => e && e.status !== "published");
   let html = "";
   for (const key of CHANNEL_ORDER) {
-    const group = items.filter(e => e && e.ch === key).sort((a, b) => (Number(a.ep) || 0) - (Number(b.ep) || 0));
+    const group = visible.filter(e => e && e.ch === key).sort((a, b) => (Number(a.ep) || 0) - (Number(b.ep) || 0));
     if (!group.length) continue;
     const c = CHANNELS[key];
-    html += '<div class="chhead" style="background:' + c.bg + ";color:" + c.fg + ";border-left:6px solid " + c.bar + '">' + c.label + "</div>";
+    html += '<div class="chhead" style="background:' + c.bg + ";color:" + c.fg + ";border-left:8px solid " + c.bar + '">' +
+      '<span class="chname">' + c.label + '</span><span class="chcount">全' + group.length + '話</span>' +
+      (c.sub ? '<span class="chsub">' + c.sub + "</span>" : "") + "</div>";
     html += group.map(e => {
       const st = statusOf(e);
       const d = fmtDate(e.date);
       return '<div class="eprow">' +
+        '<div class="epmain">' +
         '<span class="epno">第' + esc(e.ep) + '話</span>' +
         '<span class="epstatus"><span class="dot" style="background:' + st.dot + (st.ring ? ";border:2px solid " + st.ring : "") + '"></span>' + st.label + "</span>" +
-        (d ? '<span class="epdate">' + d + "</span>" : '<span class="epdate none">未定</span>') +
+        (d ? '<span class="epdate">' + d + (e.time ? " " + esc(e.time) : "") + "</span>" : '<span class="epdate none">未定</span>') +
+        "</div>" +
         "</div>";
     }).join("");
   }
+  if (publishedCount) html += '<p class="muted">公開済みの ' + publishedCount + ' 本は一覧から外しています（履歴として裏側に残っています）</p>';
   box.innerHTML = html;
   upd.textContent = data && data.updated ? fmtUpdated(data.updated) : "";
 }
