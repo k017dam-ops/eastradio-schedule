@@ -239,6 +239,11 @@ function fmtShort(ymd, time) {
   const dow = "日月火水木金土"[new Date(y, m - 1, d).getDay()];
   return m + "/" + d + "(" + dow + ")" + (time ? " " + time : "");
 }
+function fmtLong(ymd, time) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const dow = "日月火水木金土"[new Date(y, m - 1, d).getDay()];
+  return m + "月" + d + "日(" + dow + ")" + (time ? " " + time : "");
+}
 function statusOf(e) { return STATUS[e.status] || STATUS.making; }
 function stageDoneOf(e) { const n = Number(e.stageDone); return Number.isFinite(n) ? Math.min(5, Math.max(0, n)) : 0; }
 function stageDoingOf(e) { const n = Number(e.stageDoing); return Number.isFinite(n) ? n : -1; }
@@ -308,6 +313,19 @@ function episodeCard(e, withSteps) {
     (e.memo ? '<div class="memo">' + esc(e.memo) + "</div>" : "") +
     "</div>";
 }
+/* 一覧用の大きなカード（2026-12-01：知りたいのは「制作状況」と「公開日」だけ、に合わせて表示を絞る）。
+   タイトルは小さく、URLと段階表示は一覧では出さない（段階は進行状況タブで見る）。 */
+function listCard(e) {
+  const st = statusOf(e);
+  const published = e.status === "published";
+  return '<div class="card ' + st.cls + '" data-ep="' + e.id + '">' +
+    '<div class="cardhead">' + channelChip(e) + '<span class="epno">第' + esc(e.ep) + '話</span></div>' +
+    '<div class="lrow"><span class="llbl">制作状況</span><span class="lstatus ' + st.cls + '">' + st.label + "</span></div>" +
+    '<div class="lrow"><span class="llbl">' + (published ? "公開日" : "公開予定日") + '</span><span class="ldate' + (published ? " actual" : "") + '">' + fmtLong(e.date, e.time) + "</span></div>" +
+    '<div class="ltitle">' + esc(e.title) + "</div>" +
+    (e.memo ? '<div class="memo">' + esc(e.memo) + "</div>" : "") +
+    "</div>";
+}
 function wireCards(box) {
   box.querySelectorAll("[data-ep]").forEach(c => c.addEventListener("click", () => openForm(c.getAttribute("data-ep"))));
 }
@@ -326,7 +344,7 @@ function renderList() {
     const items = list.filter(e => channelOf(e) === key);
     if (!items.length) continue;
     html += channelHead(key, items.length);
-    html += items.map(e => episodeCard(e, false)).join("");
+    html += items.map(e => listCard(e)).join("");
   }
   box.innerHTML = html;
   wireCards(box);
