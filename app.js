@@ -22,10 +22,10 @@ const STATUSES = {
   unknown:        { label: "未確認",         dot: "#9ca3af" }
 };
 const CHANNELS = {
-  east:    { label: "イーストラジオ045",   bg: "#1e3a5f", fg: "#bfdbfe", bar: "#3b82f6", color: "#3b82f6", tint: "rgba(59,130,246,.18)", sub: "日本語 ・ 火曜／金曜 19:00" },
-  fareast: { label: "Far East RADIO 045", bg: "#14532d", fg: "#bbf7d0", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 19:00" },
-  shinen:  { label: "深淵の系譜",         bg: "#3b0764", fg: "#e9d5ff", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
-  cross:   { label: "EAST CROSS",         bg: "#451a03", fg: "#fde68a", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" }
+  east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#3b82f6", color: "#3b82f6", tint: "rgba(59,130,246,.18)", sub: "日本語 ・ 火曜／金曜 19:00" },
+  fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 19:00" },
+  shinen:  { label: "深淵の系譜",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
+  cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross"];
 const STATUS_CACHE_LS = "eastradio-schedule-status-cache";
@@ -153,7 +153,7 @@ function renderCalendar(items) {
     let chips = eps.map(e => {
       const c = CHANNELS[e.ch] || {};
       const warn = isOverdue(e) ? " 要確認" : (e.date && e.status !== "scheduled" && e.status !== "published" ? "" : "");
-      return '<button type="button" class="calchip" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" style="background:' + (c.tint || "#333") + ";color:" + (c.fg || "#fff") + ";border-left:4px solid " + (c.bar || "#999") + '">#' + esc(e.ep) + (e.status === "published" ? " 公開済" : "") + warn + "</button>";
+      return '<button type="button" class="calchip" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" style="background:' + (c.tint || "#333") + ";color:" + (c.fg || "#111") + ";border-left:4px solid " + (c.bar || "#999") + '">#' + esc(e.ep) + (e.status === "published" ? " 公開済" : "") + warn + "</button>";
     }).join("");
     if (inMonth || eps.length) {
       chips += (miss[ymd] || []).filter(ch => inMonth).map(ch => {
