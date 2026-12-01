@@ -245,6 +245,22 @@ function fmtLong(ymd, time) {
   return m + "月" + d + "日(" + dow + ")" + (time ? " " + time : "");
 }
 function statusOf(e) { return STATUS[e.status] || STATUS.making; }
+/* 再生数（stats.json：公開されている再生回数だけをモチが更新するファイル）。
+   取得できたら一覧を描き直して反映する。取れなければ再生数の行は出さない。 */
+let viewStats = null;
+async function loadViewStats() {
+  try {
+    const res = await fetch("stats.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.views) { viewStats = data; if (currentTab === "scrList") renderList(); }
+  } catch (e) { /* 取れなければ出さないだけ */ }
+}
+function viewsOf(e) {
+  if (!viewStats || !viewStats.views) return null;
+  const v = viewStats.views[channelOf(e) + ":" + Number(e.ep)];
+  return (typeof v === "number") ? v : null;
+}
 function stageDoneOf(e) { const n = Number(e.stageDone); return Number.isFinite(n) ? Math.min(5, Math.max(0, n)) : 0; }
 function stageDoingOf(e) { const n = Number(e.stageDoing); return Number.isFinite(n) ? n : -1; }
 function sortedEpisodes() {
@@ -322,6 +338,7 @@ function listCard(e) {
     '<div class="cardhead">' + channelChip(e) + '<span class="epno">第' + esc(e.ep) + '話</span></div>' +
     '<div class="lrow"><span class="llbl">制作状況</span><span class="lstatus ' + st.cls + '">' + st.label + "</span></div>" +
     '<div class="lrow"><span class="llbl">' + (published ? "公開日" : "公開予定日") + '</span><span class="ldate' + (published ? " actual" : "") + '">' + fmtLong(e.date, e.time) + "</span></div>" +
+    (viewsOf(e) != null ? '<div class="lrow"><span class="llbl">再生数</span><span class="lviews">' + viewsOf(e).toLocaleString("ja-JP") + " 回</span></div>" : "") +
     '<div class="ltitle">' + esc(e.title) + "</div>" +
     (e.memo ? '<div class="memo">' + esc(e.memo) + "</div>" : "") +
     "</div>";
@@ -345,6 +362,10 @@ function renderList() {
     if (!items.length) continue;
     html += channelHead(key, items.length);
     html += items.map(e => listCard(e)).join("");
+  }
+  if (viewStats && viewStats.updated) {
+    const u = new Date(viewStats.updated);
+    if (!isNaN(u)) html += '<p class="muted">再生数は ' + (u.getMonth() + 1) + "月" + u.getDate() + "日 " + pad2(u.getHours()) + ":" + pad2(u.getMinutes()) + " 時点のものです</p>";
   }
   box.innerHTML = html;
   wireCards(box);
@@ -851,6 +872,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btnExport").addEventListener("click", exportBackup);
   document.getElementById("backupFile").addEventListener("change", ev => { if (ev.target.files[0]) importBackupFile(ev.target.files[0]); ev.target.value = ""; });
   showTab("scrList");
+  loadViewStats();
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
