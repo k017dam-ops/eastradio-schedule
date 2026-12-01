@@ -8,52 +8,78 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="公開スケジュール">
-<meta name="theme-color" content="#1e3a4c">
+<meta name="theme-color" content="#0b1220">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f7f9;color:#111;-webkit-text-size-adjust:100%;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:10px 12px;z-index:5}
-h1{font-size:18px;margin:0}
-h2{font-size:17px;margin:6px 0 10px}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#0b1220;color:#e5e7eb;-webkit-text-size-adjust:100%;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;background:#111827;border-bottom:1px solid #263244;padding:10px 12px;z-index:5}
+h1{font-size:18px;margin:0;color:#f8fafc}
+h2{font-size:16px;margin:18px 0 8px;color:#f8fafc}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .spacer{flex:1}
-button{font-size:15px;padding:9px 13px;border:1px solid #bbb;border-radius:10px;background:#fff;cursor:pointer}
+button{font-size:15px;padding:9px 13px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:#e5e7eb;cursor:pointer}
 button.primary{background:#1e3a4c;color:#fff;border-color:#1e3a4c}
-button.update{background:#0f172a;color:#fff;border-color:#0f172a;font-weight:700;letter-spacing:.02em}
+button.update{background:#f8fafc;color:#0f172a;border-color:#f8fafc;font-weight:700;letter-spacing:.02em}
 button.mini{padding:4px 9px;font-size:13px}
 main{padding:12px;max-width:640px;margin:0 auto}
-.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccc;box-shadow:0 -2px 10px rgba(0,0,0,.08);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-.tabbar button{flex:1;border:none;border-radius:0;background:#fff;font-size:16px;font-weight:500;min-height:66px;padding:18px 2px 16px;color:#555;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(30,58,76,.12)}
-.tabbar button.on{color:#1e3a4c;font-weight:700;box-shadow:inset 0 4px 0 #1e3a4c}
-.chhead{font-size:19px;font-weight:800;border-radius:10px;padding:13px 14px;margin:22px 0 4px}
-.chhead:first-child{margin-top:2px}
-.chcount{font-size:13px;font-weight:700;margin-left:10px;opacity:.75}
-.chsub{display:block;font-size:12.5px;font-weight:500;opacity:.85;margin-top:3px}
-.eprow{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e5e7eb;padding:13px 12px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:#111827;border-top:1px solid #263244;display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;border:none;border-radius:0;background:#111827;font-size:16px;font-weight:500;min-height:66px;padding:18px 2px 16px;color:#94a3b8;cursor:pointer;touch-action:manipulation}
+.tabbar button.on{color:#f8fafc;font-weight:700;box-shadow:inset 0 4px 0 #38bdf8}
+.chhead{font-size:17px;font-weight:800;border-radius:10px;padding:12px 13px;margin:18px 0 4px}
+.chcount{font-size:13px;font-weight:700;margin-left:10px;opacity:.8}
+.chsub{display:block;font-size:12.5px;font-weight:500;opacity:.9;margin-top:3px}
+.eprow{display:flex;align-items:center;gap:10px;background:#162032;border-bottom:1px solid #263244;padding:13px 12px}
 .epmain{display:flex;align-items:center;gap:10px;flex:1}
 .eprow:first-of-type{border-radius:12px 12px 0 0}
-.epno{font-weight:700;color:#1e3a4c;font-size:17px;min-width:52px}
-.epstatus{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:600}
-.dot{width:14px;height:14px;border-radius:50%;flex:none}
-.epdate{margin-left:auto;font-size:17px;font-weight:700;color:#1e3a4c;white-space:nowrap}
-.epdate.none{color:#888;font-weight:500}
+.epno{font-weight:700;color:#e5e7eb;font-size:16px;min-width:52px}
+.epstatus{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.epdate{margin-left:auto;font-size:15px;font-weight:700;color:#e5e7eb;white-space:nowrap}
+.epdate.none{color:#94a3b8;font-weight:500}
 .epbody{flex:1}
-.eptitle{font-size:15px;font-weight:600;margin-top:4px;word-break:break-word}
-.epviews{font-size:13px;color:#666;margin-top:2px}
-#boardNotice{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
-.muted{color:#777;font-size:14px}
-label{display:block;font-size:13px;color:#444;margin:12px 0 4px}
-input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #bbb;border-radius:10px;background:#fff}
-.toolbar{margin:10px 0}
-.prodcard{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border-left:6px solid #999}
-.title{font-size:17px;font-weight:600;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.eptitle{font-size:14px;font-weight:500;margin-top:3px;word-break:break-word;color:#cbd5e1}
+.epviews{font-size:13px;color:#94a3b8;margin-top:2px}
+#boardNotice{display:none;background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
+.muted{color:#94a3b8;font-size:13px}
+label{display:block;font-size:13px;color:#cbd5e1;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:#f8fafc}
+.prodcard{background:#162032;border-radius:12px;padding:12px;margin-bottom:10px;border-left:6px solid #999}
+.title{font-size:16px;font-weight:600;margin-top:4px;white-space:pre-wrap;word-break:break-word}
 .prodmeta{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
 .catchip{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:700;white-space:nowrap}
-.sub{font-size:13px;color:#555;margin-top:2px;word-break:break-all}
-.memo{font-size:13px;color:#333;background:#f8fafc;border-radius:8px;padding:8px;margin-top:8px;word-break:break-word;white-space:pre-wrap}
-#ideasNotice{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
-.chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid #bbb;background:#fff;cursor:pointer}
-.chip.on{background:#1e3a4c;color:#fff;border-color:#1e3a4c;font-weight:700}
+.sub{font-size:13px;color:#94a3b8;margin-top:2px;word-break:break-all}
+.memo{font-size:13px;color:#e5e7eb;background:#1e293b;border-radius:8px;padding:8px;margin-top:8px;word-break:break-word;white-space:pre-wrap}
+#ideasNotice{display:none;background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
+.chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#e5e7eb;cursor:pointer}
+.chip.on{background:#38bdf8;color:#082f49;border-color:#38bdf8;font-weight:700}
+/* calendar */
+.calnav{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.calnav b{font-size:17px}
+.calweek,.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calweek span{text-align:center;font-size:12px;color:#94a3b8;padding:2px 0}
+.calcell{background:#111c2e;border:1px solid #22314a;border-radius:7px;min-height:86px;padding:4px 3px;overflow:hidden}
+.calcell.out{opacity:.38}
+.calcell.today{border:2px solid #facc15}
+.calday{font-size:12px;font-weight:700;color:#e5e7eb;margin-bottom:3px}
+.calchip{display:block;width:100%;text-align:left;font-size:11.5px;font-weight:700;line-height:1.25;padding:3px 4px;margin:0 0 3px;border:none;border-radius:5px;word-break:break-all}
+.calchip.missing{background:transparent;border:1.5px dashed #999}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#cbd5e1;margin-top:7px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.detailcard{background:#162032;border-radius:12px;padding:12px;margin-top:10px}
+.dtitle{font-size:16px;font-weight:800;margin-bottom:6px}
+.drow{display:flex;gap:10px;font-size:14px;padding:4px 0;border-top:1px solid #22314a}
+.drow span{color:#94a3b8;flex:none;width:118px}
+.drow b{font-weight:600;word-break:break-word}
+#warnBox{background:#2a1215;border:1px solid #7f1d1d;border-radius:12px;padding:10px 12px}
+.warnrow{padding:6px 0;border-top:1px solid #7f1d1d;font-size:13.5px}
+.warnrow:first-child{border-top:none;padding-top:0}
+.warnkind{display:inline-block;background:#dc2626;color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px;margin-right:7px}
+.warnmain{font-weight:700}
+.warntext{display:block;color:#fca5a5;margin-top:2px}
+.pubrow{display:flex;width:100%;align-items:flex-start;gap:9px;text-align:left;background:#162032;border:none;border-bottom:1px solid #263244;padding:11px 10px;border-radius:0;font-size:14px}
+.pubrow .epdate{margin-left:0;flex:none;font-size:13.5px}
+.pubmain{flex:1;display:flex;flex-direction:column}
+.pubstatus{flex:none;font-size:12.5px;color:#cbd5e1;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -68,9 +94,31 @@ input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #b
       </div>
     </header>
     <div id="boardNotice"></div>
+    <h2>月間公開カレンダー</h2>
+    <div class="calnav">
+      <button id="calPrev" class="mini" type="button">‹ 前月</button>
+      <b id="calMonthTitle"></b>
+      <button id="calNext" class="mini" type="button">翌月 ›</button>
+      <div class="spacer"></div>
+      <button id="calToday" class="mini" type="button">今月</button>
+    </div>
+    <div class="calweek"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
+    <div id="calGrid" class="calgrid"></div>
+    <div class="legend">
+      <span><i style="background:#3b82f6"></i>イーストラジオ045</span>
+      <span><i style="background:#22c55e"></i>Far East RADIO 045</span>
+      <span><i style="background:#a855f7"></i>深淵の系譜</span>
+      <span>基本 19:00／日曜は原則なし</span>
+    </div>
+    <div id="calDetail" style="display:none"></div>
+    <h2>公開漏れ・予約未確認の警告</h2>
+    <div id="warnBox"></div>
+    <h2>公開予定一覧（公開日順）</h2>
+    <div id="publishList"></div>
+    <h2>制作進捗一覧（公開済みを除く）</h2>
     <div id="episodeList"></div>
     <p class="muted" id="boardUpdated"></p>
-    <p class="muted">各話のタイトル・現在の状態・公開日・再生数を表示しています。状態と再生数はAIチームの制作報告に合わせてモチが更新します。確認できていない話は「未確認」、公開日が決まっていない話は「未定」と表示します。</p>
+    <p class="muted">状態の正本は status.json です。カレンダーも同じデータから表示しています。確認できていない話は「未確認」、公開日が決まっていない話は「未定」と表示します。「未登録」は基本公開曜日なのに動画が登録されていない日（データ開始日から今日＋7日まで）に出ます。</p>
   </section>
 
   <!-- ネタ倉庫（ideas.json・非公開リポジトリ・読み取り専用） -->

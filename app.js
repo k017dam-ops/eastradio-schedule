@@ -22,10 +22,10 @@ const STATUSES = {
   unknown:        { label: "未確認",         dot: "#9ca3af" }
 };
 const CHANNELS = {
-  east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#2563eb", sub: "日本語 ・ 火曜／金曜 19:00" },
-  fareast: { label: "Far East RADIO 045", bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", sub: "英語 ・ 月曜／木曜 19:00" },
-  shinen:  { label: "深淵の系譜",         bg: "#e8e3d8", fg: "#4a3f2a", bar: "#8a6d3b", sub: "歴史ドキュメンタリー" },
-  cross:   { label: "EAST CROSS",         bg: "#ede9fe", fg: "#5b21b6", bar: "#7c3aed", sub: "準備中" }
+  east:    { label: "イーストラジオ045",   bg: "#1e3a5f", fg: "#bfdbfe", bar: "#3b82f6", color: "#3b82f6", tint: "rgba(59,130,246,.18)", sub: "日本語 ・ 火曜／金曜 19:00" },
+  fareast: { label: "Far East RADIO 045", bg: "#14532d", fg: "#bbf7d0", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 19:00" },
+  shinen:  { label: "深淵の系譜",         bg: "#3b0764", fg: "#e9d5ff", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
+  cross:   { label: "EAST CROSS",         bg: "#451a03", fg: "#fde68a", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross"];
 const STATUS_CACHE_LS = "eastradio-schedule-status-cache";
@@ -44,6 +44,173 @@ function fmtUpdated(iso) {
   const d = new Date(iso || "");
   if (isNaN(d)) return "";
   return "状態は " + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + " 時点の情報です";
+}
+
+
+/* ----- 月間公開カレンダー（2026-12-02 友依頼） -----
+   正本は status.json のみ。カレンダー専用データは作らない。
+   基本公開曜日：月=fareast／火=east／水=shinen／木=fareast／金=east／土=shinen／日=なし、19:00。
+   未登録の判定範囲：データ開始日(2026-11-24)から「今日+7日」まで。
+   それより先の未来は未定が通常のため空白にする（警告も出さない）。 */
+const EXPECTED_BY_DOW = { 0: [], 1: ["fareast"], 2: ["east"], 3: ["shinen"], 4: ["fareast"], 5: ["east"], 6: ["shinen"] };
+const MISSING_START = "2026-11-24";
+let calCursor = null;           // {y, m} 表示中の月（mは0始まり）
+let boardDataCache = null, boardStatsCache = null;
+function ymdOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function todayYmd() { return ymdOf(new Date()); }
+function horizonYmd() { const d = new Date(); d.setDate(d.getDate() + 7); return ymdOf(d); }
+function epDateTime(e) {
+  if (!e || !e.date) return null;
+  const t = /^(\d{2}):(\d{2})/.test(e.time || "") ? e.time : "19:00";
+  const d = new Date(e.date + "T" + t + ":00");
+  return isNaN(d) ? null : d;
+}
+function isOverdue(e) { const dt = epDateTime(e); return !!dt && dt < new Date() && e.status !== "published"; }
+function expectedSlots(ymd) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ymd); if (!m) return [];
+  return EXPECTED_BY_DOW[new Date(+m[1], +m[2] - 1, +m[3]).getDay()] || [];
+}
+function missingSlots(items, fromYmd, toYmd) {
+  const out = [];
+  const have = new Set(items.filter(e => e && e.date).map(e => e.date + "|" + e.ch));
+  const firstDate = {};
+  items.forEach(e => { if (e && e.date && (!firstDate[e.ch] || e.date < firstDate[e.ch])) firstDate[e.ch] = e.date; });
+  let d = new Date(fromYmd + "T00:00:00"); const end = new Date(toYmd + "T00:00:00");
+  while (d <= end) {
+    const ymd = ymdOf(d);
+    for (const ch of expectedSlots(ymd)) if (firstDate[ch] && ymd >= firstDate[ch] && !have.has(ymd + "|" + ch)) out.push({ date: ymd, ch: ch });
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+function reservationText(e) {
+  if (!e) return "未登録";
+  if (e.status === "published") return "公開済み（予約完了）";
+  if (e.status === "scheduled") return "予約済み";
+  if (e.date) return "予約未確認";
+  return "公開日未定のため未設定";
+}
+function publishedText(e) {
+  if (!e) return "未登録";
+  if (e.status === "published") return "公開確認済み";
+  if (isOverdue(e)) return "要確認（公開時刻を過ぎても未確認）";
+  return "未公開（予定）";
+}
+function detailHtmlForEpisode(e, stats) {
+  const c = CHANNELS[e.ch] || { label: e.ch };
+  const st = statusOf(e);
+  const views = stats && stats.views ? stats.views[e.ch + ":" + e.ep] : null;
+  const d = fmtDate(e.date);
+  return '<div class="detailcard" style="border-left:6px solid ' + (c.bar || "#999") + '">' +
+    '<div class="dtitle">' + esc(c.label) + " 第" + esc(e.ep) + "話</div>" +
+    (e.title ? '<div class="drow"><span>タイトル</span><b>' + esc(e.title) + "</b></div>" : "") +
+    '<div class="drow"><span>公開予定日時</span><b>' + (d ? d + " " + esc(e.time || "19:00") : "未定") + "</b></div>" +
+    '<div class="drow"><span>現在の制作工程</span><b>' + st.label + "</b></div>" +
+    '<div class="drow"><span>予約公開状況</span><b>' + reservationText(e) + "</b></div>" +
+    '<div class="drow"><span>一般公開確認状況</span><b>' + publishedText(e) + "</b></div>" +
+    (typeof views === "number" ? '<div class="drow"><span>再生数</span><b>' + views.toLocaleString("ja-JP") + "回</b></div>" : "") +
+    "</div>";
+}
+function showDetail(html) {
+  const box = document.getElementById("calDetail");
+  box.innerHTML = html;
+  box.style.display = "";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function showEpisodeDetail(ch, ep) {
+  const items = (boardDataCache && boardDataCache.episodes) || [];
+  const e = items.find(x => x && x.ch === ch && Number(x.ep) === Number(ep));
+  if (e) showDetail(detailHtmlForEpisode(e, boardStatsCache));
+}
+function showMissingDetail(ymd, ch) {
+  const c = CHANNELS[ch] || { label: ch };
+  const d = fmtDate(ymd);
+  showDetail('<div class="detailcard" style="border-left:6px solid ' + (c.bar || "#999") + '">' +
+    '<div class="dtitle">' + esc(c.label) + " 未登録</div>" +
+    '<div class="drow"><span>公開予定日時</span><b>' + (d || ymd) + " 19:00（基本公開曜日）</b></div>" +
+    '<div class="drow"><span>状態</span><b>この日の動画が status.json に登録されていません</b></div></div>');
+}
+function renderCalendar(items) {
+  const now = new Date();
+  if (!calCursor) calCursor = { y: now.getFullYear(), m: now.getMonth() };
+  document.getElementById("calMonthTitle").textContent = calCursor.y + "年" + (calCursor.m + 1) + "月";
+  const byDate = {};
+  items.forEach(e => { if (e && e.date) { (byDate[e.date] = byDate[e.date] || []).push(e); } });
+  const miss = {};
+  missingSlots(items, MISSING_START, horizonYmd()).forEach(s => { (miss[s.date] = miss[s.date] || []).push(s.ch); });
+  const first = new Date(calCursor.y, calCursor.m, 1);
+  const startOffset = (first.getDay() + 6) % 7; // 月曜始まり
+  const gridStart = new Date(calCursor.y, calCursor.m, 1 - startOffset);
+  const tYmd = todayYmd();
+  const daysInMonth = new Date(calCursor.y, calCursor.m + 1, 0).getDate();
+  const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+  let html = "";
+  for (let i = 0; i < totalCells; i++) {
+    const d = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+    const ymd = ymdOf(d);
+    const inMonth = d.getMonth() === calCursor.m;
+    const eps = (byDate[ymd] || []).slice().sort((a, b) => CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch) || (Number(a.ep) || 0) - (Number(b.ep) || 0));
+    let chips = eps.map(e => {
+      const c = CHANNELS[e.ch] || {};
+      const warn = isOverdue(e) ? " 要確認" : (e.date && e.status !== "scheduled" && e.status !== "published" ? "" : "");
+      return '<button type="button" class="calchip" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" style="background:' + (c.tint || "#333") + ";color:" + (c.fg || "#fff") + ";border-left:4px solid " + (c.bar || "#999") + '">#' + esc(e.ep) + (e.status === "published" ? " 公開済" : "") + warn + "</button>";
+    }).join("");
+    if (inMonth || eps.length) {
+      chips += (miss[ymd] || []).filter(ch => inMonth).map(ch => {
+        const c = CHANNELS[ch] || {};
+        return '<button type="button" class="calchip missing" data-miss="' + ymd + "|" + ch + '" style="color:' + (c.bar || "#999") + ";border-color:" + (c.bar || "#999") + '">未登録</button>';
+      }).join("");
+    }
+    html += '<div class="calcell' + (inMonth ? "" : " out") + (ymd === tYmd ? " today" : "") + '">' +
+      '<div class="calday">' + d.getDate() + "</div>" + chips + "</div>";
+  }
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => showEpisodeDetail(b.getAttribute("data-ch"), b.getAttribute("data-ep"))));
+  grid.querySelectorAll("[data-miss]").forEach(b => b.addEventListener("click", () => { const p = b.getAttribute("data-miss").split("|"); showMissingDetail(p[0], p[1]); }));
+}
+function computeWarnings(items) {
+  const warns = [];
+  items.forEach(e => {
+    if (!e || !e.date) return;
+    if (isOverdue(e)) warns.push({ kind: "要確認", ch: e.ch, ep: e.ep, date: e.date, text: "公開時刻を過ぎても公開未確認" });
+    else if (e.status !== "scheduled" && e.status !== "published") {
+      const dt = epDateTime(e); const lim = new Date(); lim.setDate(lim.getDate() + 7);
+      if (dt && dt <= lim) warns.push({ kind: "予約未確認", ch: e.ch, ep: e.ep, date: e.date, text: "公開日が7日以内ですが公開予約が未設定（現在：" + statusOf(e).label + "）" });
+    }
+  });
+  missingSlots(items, MISSING_START, horizonYmd()).forEach(s => {
+    warns.push({ kind: "未登録", ch: s.ch, ep: null, date: s.date, text: "基本公開曜日ですが動画が登録されていません" });
+  });
+  warns.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  return warns;
+}
+function renderWarnings(items) {
+  const box = document.getElementById("warnBox");
+  const warns = computeWarnings(items);
+  if (!warns.length) { box.innerHTML = '<p class="muted" style="margin:0">警告はありません。</p>'; return; }
+  box.innerHTML = warns.map(w => {
+    const c = CHANNELS[w.ch] || {};
+    return '<div class="warnrow"><span class="warnkind">' + w.kind + "</span>" +
+      '<span class="warnmain">' + esc(c.label || w.ch) + (w.ep ? " 第" + esc(w.ep) + "話" : "") + " ・ " + esc(fmtDate(w.date) || w.date) + " 19:00</span>" +
+      '<span class="warntext">' + esc(w.text) + "</span></div>";
+  }).join("");
+}
+function renderPublishList(items, stats) {
+  const box = document.getElementById("publishList");
+  const dated = items.filter(e => e && e.date).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch));
+  if (!dated.length) { box.innerHTML = '<p class="muted">公開日が決まっている話はありません。</p>'; return; }
+  box.innerHTML = dated.map(e => {
+    const c = CHANNELS[e.ch] || {}; const st = statusOf(e);
+    const views = stats && stats.views ? stats.views[e.ch + ":" + e.ep] : null;
+    return '<button type="button" class="pubrow" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '">' +
+      '<span class="epdate">' + esc(fmtDate(e.date) || e.date) + " " + esc(e.time || "19:00") + "</span>" +
+      '<span class="dot" style="background:' + (c.bar || "#999") + '"></span>' +
+      '<span class="pubmain"><b>' + esc(c.label || e.ch) + " #" + esc(e.ep) + "</b>" +
+      (e.title ? '<span class="eptitle">' + esc(e.title) + "</span>" : "") + "</span>" +
+      '<span class="pubstatus">' + (isOverdue(e) ? "要確認" : st.label) + (typeof views === "number" ? " ・ " + views.toLocaleString("ja-JP") + "回" : "") + "</span></button>";
+  }).join("");
+  box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => showEpisodeDetail(b.getAttribute("data-ch"), b.getAttribute("data-ep"))));
 }
 
 /* ----- 最新版へ更新（古い版の残りを消して読み直す） ----- */
@@ -83,6 +250,7 @@ function showTab(id) {
    status.json を開くたびに取り直す。取れたら localStorage に控えを取り、
    取れなかったら前回分を「前回取得分」と明示して出す。 */
 function renderBoard(data, notice, stats) {
+  boardDataCache = data; boardStatsCache = stats;
   const nbox = document.getElementById("boardNotice");
   nbox.textContent = notice || "";
   nbox.style.display = notice ? "" : "none";
@@ -91,11 +259,17 @@ function renderBoard(data, notice, stats) {
   const items = (data && Array.isArray(data.episodes)) ? data.episodes : [];
   if (!items.length) {
     box.innerHTML = '<p class="muted">表示できる話がありません。</p>';
+    document.getElementById("calGrid").innerHTML = "";
+    document.getElementById("warnBox").innerHTML = "";
+    document.getElementById("publishList").innerHTML = "";
     upd.textContent = "";
     return;
   }
-  /* 公開済みも含めて全話を表示する（2026-12-01 夜のレイナの変更：前の話も見ていたいため。当初の「公開済みは一覧に出さない」から変更）。 */
-  const visible = items;
+  renderCalendar(items);
+  renderWarnings(items);
+  renderPublishList(items, stats);
+  /* 制作進捗一覧：公開済みは除外する（公開履歴はカレンダーと公開予定一覧に残る。2026-12-02 友依頼） */
+  const visible = items.filter(e => e && e.status !== "published");
   let html = "";
   for (const key of CHANNEL_ORDER) {
     const group = visible.filter(e => e && e.ch === key).sort((a, b) => (Number(a.ep) || 0) - (Number(b.ep) || 0));
@@ -112,7 +286,7 @@ function renderBoard(data, notice, stats) {
         '<div class="epbody">' +
         '<div class="epmain">' +
         '<span class="epno">第' + esc(e.ep) + '話</span>' +
-        '<span class="epstatus"><span class="dot" style="background:' + st.dot + (st.ring ? ";border:2px solid " + st.ring : "") + '"></span>' + st.label + "</span>" +
+        '<span class="epstatus"><span class="dot" style="background:' + st.dot + (st.ring ? ";border:2px solid " + st.ring : "") + '"></span>' + (isOverdue(e) ? "要確認" : st.label) + "</span>" +
         (d ? '<span class="epdate">' + d + (e.time ? " " + esc(e.time) : "") + "</span>" : '<span class="epdate none">未定</span>') +
         "</div>" +
         (e.title ? '<div class="eptitle">' + esc(e.title) + "</div>" : "") +
@@ -121,7 +295,7 @@ function renderBoard(data, notice, stats) {
         "</div>";
     }).join("");
   }
-  box.innerHTML = html;
+  box.innerHTML = html || '<p class="muted">制作中の話はありません。</p>';
   upd.textContent = data && data.updated ? fmtUpdated(data.updated) : "";
 }
 async function loadBoard() {
@@ -323,6 +497,10 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSettings();
   });
   document.querySelectorAll(".btn-update").forEach(b => b.addEventListener("click", forceUpdate));
+  const prev = document.getElementById("calPrev"), next = document.getElementById("calNext"), todayB = document.getElementById("calToday");
+  if (prev) prev.addEventListener("click", () => { if (!calCursor) calCursor = { y: new Date().getFullYear(), m: new Date().getMonth() }; calCursor.m--; if (calCursor.m < 0) { calCursor.m = 11; calCursor.y--; } if (boardDataCache) renderCalendar(boardDataCache.episodes || []); });
+  if (next) next.addEventListener("click", () => { if (!calCursor) calCursor = { y: new Date().getFullYear(), m: new Date().getMonth() }; calCursor.m++; if (calCursor.m > 11) { calCursor.m = 0; calCursor.y++; } if (boardDataCache) renderCalendar(boardDataCache.episodes || []); });
+  if (todayB) todayB.addEventListener("click", () => { const n = new Date(); calCursor = { y: n.getFullYear(), m: n.getMonth() }; if (boardDataCache) renderCalendar(boardDataCache.episodes || []); });
   showTab("scrList");
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
