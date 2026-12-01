@@ -94,9 +94,8 @@ function renderBoard(data, notice, stats) {
     upd.textContent = "";
     return;
   }
-  /* 公開済みは一覧に出さない（2026-12-01 運用ルール：履歴として status.json に残し、画面には表示しない）。 */
-  const publishedCount = items.filter(e => e && e.status === "published").length;
-  const visible = items.filter(e => e && e.status !== "published");
+  /* 公開済みも含めて全話を表示する（2026-12-01 夜のレイナの変更：前の話も見ていたいため。当初の「公開済みは一覧に出さない」から変更）。 */
+  const visible = items;
   let html = "";
   for (const key of CHANNEL_ORDER) {
     const group = visible.filter(e => e && e.ch === key).sort((a, b) => (Number(a.ep) || 0) - (Number(b.ep) || 0));
@@ -122,7 +121,6 @@ function renderBoard(data, notice, stats) {
         "</div>";
     }).join("");
   }
-  if (publishedCount) html += '<p class="muted">公開済みの ' + publishedCount + ' 本は一覧から外しています（履歴として裏側に残っています）</p>';
   box.innerHTML = html;
   upd.textContent = data && data.updated ? fmtUpdated(data.updated) : "";
 }
