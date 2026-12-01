@@ -14,6 +14,7 @@ const STATUSES = {
   script_done:    { label: "台本完成",       dot: "#eab308" },
   audio:          { label: "音声制作中",     dot: "#3b82f6" },
   video:          { label: "動画組み立て中", dot: "#3b82f6" },
+  assembled:      { label: "組み立て完了",   dot: "#6366f1" },
   unlisted:       { label: "限定公開中",     dot: "#a855f7" },
   scheduled:      { label: "公開予約中",     dot: "#22c55e" },
   published:      { label: "公開済み",       dot: "#ffffff", ring: "#9ca3af" },
