@@ -1,8 +1,9 @@
 "use strict";
 /* YouTube公開スケジュール（再設計版 2026-12-01）
-   トップ画面は「動画の現在の状態」と「公開日」だけを一目で確認するボード。
-   状態の正本はリポジトリの status.json（チャンネル・話数・状態・公開日だけ。
-   タイトルや企画内容は入れない）。AIチームの制作報告に合わせてモチが更新し、
+   トップ画面は各話の「タイトル・現在の状態・公開日・再生数」を一目で確認するボード。
+   状態の正本はリポジトリの status.json（チャンネル・話数・状態・公開日・タイトル。
+   タイトルは2026-12-01のレイナの決定で全話分を入れる。企画内容は入れない）。
+   再生数は stats.json（モチが節目ごとに更新）。制作報告に合わせてモチが更新し、
    アプリは開くたびに読み込む。このアプリ側で状態を編集する機能は持たない。
    確認できていない話は status.json 側で "unknown"（未確認）とし、
    公開日が決まっていない話は date を null（未定）にする。推測では埋めない。
@@ -81,7 +82,7 @@ function showTab(id) {
 /* ----- 公開スケジュール（状態ボード） -----
    status.json を開くたびに取り直す。取れたら localStorage に控えを取り、
    取れなかったら前回分を「前回取得分」と明示して出す。 */
-function renderBoard(data, notice) {
+function renderBoard(data, notice, stats) {
   const nbox = document.getElementById("boardNotice");
   nbox.textContent = notice || "";
   nbox.style.display = notice ? "" : "none";
@@ -107,11 +108,16 @@ function renderBoard(data, notice) {
     html += group.map(e => {
       const st = statusOf(e);
       const d = fmtDate(e.date);
+      const views = stats && stats.views ? stats.views[e.ch + ":" + e.ep] : null;
       return '<div class="eprow">' +
+        '<div class="epbody">' +
         '<div class="epmain">' +
         '<span class="epno">第' + esc(e.ep) + '話</span>' +
         '<span class="epstatus"><span class="dot" style="background:' + st.dot + (st.ring ? ";border:2px solid " + st.ring : "") + '"></span>' + st.label + "</span>" +
         (d ? '<span class="epdate">' + d + (e.time ? " " + esc(e.time) : "") + "</span>" : '<span class="epdate none">未定</span>') +
+        "</div>" +
+        (e.title ? '<div class="eptitle">' + esc(e.title) + "</div>" : "") +
+        (typeof views === "number" ? '<div class="epviews">再生数 ' + views.toLocaleString("ja-JP") + "回</div>" : "") +
         "</div>" +
         "</div>";
     }).join("");
@@ -121,21 +127,26 @@ function renderBoard(data, notice) {
   upd.textContent = data && data.updated ? fmtUpdated(data.updated) : "";
 }
 async function loadBoard() {
+  let stats = null;
+  try {
+    const sres = await fetch("stats.json?t=" + Date.now(), { cache: "no-store" });
+    if (sres.ok) stats = await sres.json();
+  } catch (e) { /* 再生数が取れなくてもボードは出す */ }
   try {
     const res = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("http " + res.status);
     const data = await res.json();
     if (!data || !Array.isArray(data.episodes)) throw new Error("bad json");
-    try { localStorage.setItem(STATUS_CACHE_LS, JSON.stringify({ fetchedAt: new Date().toISOString(), data: data })); } catch (e) {}
-    renderBoard(data, "");
+    try { localStorage.setItem(STATUS_CACHE_LS, JSON.stringify({ fetchedAt: new Date().toISOString(), data: data, stats: stats })); } catch (e) {}
+    renderBoard(data, "", stats);
   } catch (err) {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(STATUS_CACHE_LS) || "null"); } catch (e) {}
     if (saved && saved.data && Array.isArray(saved.data.episodes)) {
       const when = saved.fetchedAt ? saved.fetchedAt.replace("T", " ").slice(0, 16) : "日時不明";
-      renderBoard(saved.data, "前回取得分を表示中（取得日時：" + when + "）");
+      renderBoard(saved.data, "前回取得分を表示中（取得日時：" + when + "）", saved.stats || stats);
     } else {
-      renderBoard(null, "");
+      renderBoard(null, "", stats);
       document.getElementById("episodeList").innerHTML = '<p class="muted">状態を取得できませんでした。通信できる場所で開き直してください。</p>';
     }
   }
