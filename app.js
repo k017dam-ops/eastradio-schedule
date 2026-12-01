@@ -180,6 +180,45 @@ for (const e of store.episodes) {
     saveStore(false);
   }
 }
+/* Far East RADIO 045 第3話の追加（2026-12-01：レイナ承認済み・12月7日19時に一般公開の予約済み）。
+   Far Eastの第3話が保存済みに無いときだけ足す。 */
+if (!store.episodes.some(e => channelOf(e) === "fareast" && Number(e.ep) === 3)) {
+  store.episodes.push(Object.assign({ id: uid() }, { ch: "fareast", ep: 3, title: "Before Pancrase and the UFC: The Origins of Shooto", date: "2026-12-07", time: "19:00", status: "unlisted", stageDone: 4, stageDoing: 4, url: "https://youtu.be/V5UDiCeSLSc", memo: "" }));
+  saveStore(false);
+}
+/* Far East 第3話の公開反映（2026-12-07 19:00を過ぎたら）。
+   追加した初期状態のままのときだけ付け替える。 */
+for (const e of store.episodes) {
+  if (channelOf(e) === "fareast" && Number(e.ep) === 3 &&
+      e.status === "unlisted" && Number(e.stageDone) === 4 &&
+      new Date() >= new Date("2026-12-07T19:00:00+09:00")) {
+    e.status = "published"; e.stageDone = 5; e.stageDoing = -1;
+    saveStore(false);
+  }
+}
+/* Far East RADIO 045 第4話の追加（2026-12-01：レイナ承認済み・12月10日19時に一般公開の予約済み）。
+   Far Eastの第4話が保存済みに無いときだけ足す。 */
+if (!store.episodes.some(e => channelOf(e) === "fareast" && Number(e.ep) === 4)) {
+  store.episodes.push(Object.assign({ id: uid() }, { ch: "fareast", ep: 4, title: "The Night PRIDE Was Born: Takada vs. Rickson Gracie", date: "2026-12-10", time: "19:00", status: "unlisted", stageDone: 4, stageDoing: 4, url: "https://youtu.be/JiMphU0HDrI", memo: "" }));
+  saveStore(false);
+}
+/* Far East 第4話の公開反映（2026-12-10 19:00を過ぎたら）。
+   追加した初期状態のままのときだけ付け替える。 */
+for (const e of store.episodes) {
+  if (channelOf(e) === "fareast" && Number(e.ep) === 4 &&
+      e.status === "unlisted" && Number(e.stageDone) === 4 &&
+      new Date() >= new Date("2026-12-10T19:00:00+09:00")) {
+    e.status = "published"; e.stageDone = 5; e.stageDoing = -1;
+    saveStore(false);
+  }
+}
+/* Far East RADIO 045 第6話の追加（2026-12-01：制作完了・限定公開で提出済み。公開は12月17日19:00予定で、
+   一般公開への切替は当日のレイナ承認後。自動の公開反映は付けない）。
+   Far Eastの第6話が保存済みに無いときだけ足す。 */
+if (!store.episodes.some(e => channelOf(e) === "fareast" && Number(e.ep) === 6)) {
+  store.episodes.push(Object.assign({ id: uid() }, { ch: "fareast", ep: 6, title: "Why Japan Watches Fights on New Year's Eve", date: "2026-12-17", time: "19:00", status: "unlisted", stageDone: 4, stageDoing: 4, url: "https://youtu.be/0lXZLrOd9Ks", memo: "一般公開への切替は当日の承認後" }));
+  saveStore(false);
+}
 function saveStore(withSnapshot) {
   if (withSnapshot) {
     store.snapshots.push({ ts: new Date().toISOString(), data: JSON.stringify({ episodes: store.episodes }) });
