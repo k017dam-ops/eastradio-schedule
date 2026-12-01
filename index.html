@@ -20,68 +20,31 @@ h2{font-size:17px;margin:6px 0 10px}
 button{font-size:15px;padding:9px 13px;border:1px solid #bbb;border-radius:10px;background:#fff;cursor:pointer}
 button.primary{background:#1e3a4c;color:#fff;border-color:#1e3a4c}
 button.update{background:#0f172a;color:#fff;border-color:#0f172a;font-weight:700;letter-spacing:.02em}
-button.danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
 button.mini{padding:4px 9px;font-size:13px}
 main{padding:12px;max-width:640px;margin:0 auto}
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccc;box-shadow:0 -2px 10px rgba(0,0,0,.08);display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-.tabbar button{flex:1;border:none;border-radius:0;background:#fff;font-size:15px;font-weight:500;min-height:66px;padding:18px 2px 16px;color:#555;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(30,58,76,.12)}
+.tabbar button{flex:1;border:none;border-radius:0;background:#fff;font-size:16px;font-weight:500;min-height:66px;padding:18px 2px 16px;color:#555;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(30,58,76,.12)}
 .tabbar button.on{color:#1e3a4c;font-weight:700;box-shadow:inset 0 4px 0 #1e3a4c}
-.st-making{background:#e5e7eb;color:#374151}
-.st-assembled{background:#dbeafe;color:#1e40af}
-.st-unlisted{background:#ffedd5;color:#9a3412}
-.st-published{background:#dcfce7;color:#166534}
-#overdueAlert{display:none;background:#fef2f2;border:2px solid #ef4444;border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
-#overdueAlert .od-title{font-weight:700;color:#b91c1c;margin-bottom:6px}
-#overdueAlert button{display:block;width:100%;text-align:left;margin-top:6px;border-color:#fca5a5;background:#fff}
-.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border-left:6px solid #999;cursor:pointer}
-.card.st-making{border-left-color:#9ca3af}
-.card.st-assembled{border-left-color:#2563eb}
-.card.st-unlisted{border-left-color:#ea580c}
-.card.st-published{border-left-color:#16a34a}
-.cardhead{display:flex;gap:8px;align-items:center}
-.epno{font-weight:700;color:#1e3a4c;font-size:16px}
-.badge{font-size:11px;border-radius:6px;padding:2px 7px;margin-left:auto;font-weight:700;white-space:nowrap}
-.title{font-size:17px;font-weight:600;margin-top:4px;white-space:pre-wrap;word-break:break-word}
-.pubdate{font-size:16px;font-weight:700;margin-top:6px}
-.pubdate .lbl{font-size:12px;color:#555;font-weight:400;margin-right:6px}
-.pubdate.actual{color:#166534}
-.lrow{display:flex;align-items:center;gap:10px;margin-top:10px}
-.llbl{font-size:13px;color:#555;min-width:74px}
-.lstatus{font-size:17px;font-weight:800;border-radius:8px;padding:5px 12px;color:#fff;background:#9ca3af;white-space:nowrap}
-.lstatus.st-assembled{background:#2563eb}
-.lstatus.st-unlisted{background:#ea580c}
-.lstatus.st-published{background:#16a34a}
-.ldate{font-size:21px;font-weight:800;color:#1e3a4c}
-.ldate.actual{color:#166534}
-.ltitle{font-size:14px;color:#444;margin-top:10px;white-space:pre-wrap;word-break:break-word}
-.lviews{font-size:19px;font-weight:800;color:#1e3a4c}
-.sub{font-size:13px;color:#555;margin-top:2px;word-break:break-all}
-.memo{font-size:13px;color:#333;background:#f8fafc;border-radius:8px;padding:8px;margin-top:8px;word-break:break-word;white-space:pre-wrap}
-.steps{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin-top:10px}
-.step{font-size:11px;border-radius:999px;padding:3px 8px;border:1px solid #cbd5e1;color:#94a3b8;background:#fff;white-space:nowrap}
-.step.done{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
-.step.doing{background:#ea580c;border-color:#ea580c;color:#fff;font-weight:700}
-.step-arrow{color:#cbd5e1;font-size:11px}
-.chchip{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:700;white-space:nowrap}
-.chhead{font-size:16px;font-weight:700;border-radius:10px;padding:9px 12px;margin:18px 0 8px}
+.chhead{font-size:16px;font-weight:700;border-radius:10px;padding:9px 12px;margin:18px 0 4px}
 .chhead:first-child{margin-top:2px}
-.grouphead{font-size:14px;font-weight:700;color:#1e3a4c;margin:16px 0 8px}
-.grouphead:first-child{margin-top:2px}
+.eprow{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e5e7eb;padding:13px 12px}
+.eprow:first-of-type{border-radius:12px 12px 0 0}
+.epno{font-weight:700;color:#1e3a4c;font-size:17px;min-width:52px}
+.epstatus{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.epdate{margin-left:auto;font-size:17px;font-weight:700;color:#1e3a4c;white-space:nowrap}
+.epdate.none{color:#888;font-weight:500}
+#boardNotice{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
 .muted{color:#777;font-size:14px}
 label{display:block;font-size:13px;color:#444;margin:12px 0 4px}
 input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #bbb;border-radius:10px;background:#fff}
-textarea{min-height:70px}
-.snap{font-size:13px;padding:8px 0;border-bottom:1px solid #eee}
 .toolbar{margin:10px 0}
-.filebtn{display:inline-block;font-size:15px;padding:9px 13px;border:1px solid #bbb;border-radius:10px;background:#fff;cursor:pointer}
-input[type=file]{display:none}
 .prodcard{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border-left:6px solid #999}
-.prodcard.done{opacity:.72}
-.proddate{font-weight:700;color:#1e3a4c;font-size:15px}
+.title{font-size:17px;font-weight:600;margin-top:4px;white-space:pre-wrap;word-break:break-word}
 .prodmeta{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
 .catchip{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:700;white-space:nowrap}
-.prodep{font-size:13px;color:#555}
-#prodNotice{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
+.sub{font-size:13px;color:#555;margin-top:2px;word-break:break-all}
+.memo{font-size:13px;color:#333;background:#f8fafc;border-radius:8px;padding:8px;margin-top:8px;word-break:break-word;white-space:pre-wrap}
 #ideasNotice{display:none;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
 .chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid #bbb;background:#fff;cursor:pointer}
 .chip.on{background:#1e3a4c;color:#fff;border-color:#1e3a4c;font-weight:700}
@@ -89,7 +52,7 @@ input[type=file]{display:none}
 </head>
 <body>
 <main>
-  <!-- スケジュール（話の一覧） -->
+  <!-- 公開スケジュール（状態ボード：status.json を表示するだけ） -->
   <section id="scrList" class="screen">
     <header style="margin:-12px -12px 10px">
       <div class="row">
@@ -98,39 +61,10 @@ input[type=file]{display:none}
         <button id="btnUpdate" class="update btn-update">↻ 更新</button>
       </div>
     </header>
-    <div id="overdueAlert"></div>
+    <div id="boardNotice"></div>
     <div id="episodeList"></div>
-    <div class="toolbar row">
-      <button id="btnAdd" class="primary">＋ 話を足す</button>
-    </div>
-    <p class="muted">チャンネルごとに分けて表示しています。各話の左上の色は状態を表します。灰＝制作中、青＝組み立て完了、橙＝限定公開・確認待ち、緑＝公開済み。話を押すと詳細が見られます。</p>
-  </section>
-
-  <!-- 進行状況 -->
-  <section id="scrProgress" class="screen" style="display:none">
-    <header style="margin:-12px -12px 10px">
-      <div class="row">
-        <h1>進行状況</h1>
-        <div class="spacer"></div>
-        <button class="update btn-update">↻ 更新</button>
-      </div>
-    </header>
-    <div id="progressList"></div>
-    <p class="muted">段階は「台本 → 音声 → 組み立て → 限定公開・確認 → 公開」です。話を押すと段階を進められます。</p>
-  </section>
-
-  <!-- 制作予定（schedule.json 共有データ・読み取り専用） -->
-  <section id="scrProd" class="screen" style="display:none">
-    <header style="margin:-12px -12px 10px">
-      <div class="row">
-        <h1>制作予定</h1>
-        <div class="spacer"></div>
-        <button class="update btn-update">↻ 更新</button>
-      </div>
-    </header>
-    <div id="prodNotice"></div>
-    <div id="prodList"></div>
-    <p class="muted">制作予定は共有データ（schedule.json）で管理しています。この画面は見るだけで、登録・変更は友が共有データ側で行います。</p>
+    <p class="muted" id="boardUpdated"></p>
+    <p class="muted">表示しているのは「動画の現在の状態」と「公開日」だけです。状態はAIチームの制作報告に合わせてモチが更新します。確認できていない話は「未確認」、公開日が決まっていない話は「未定」と表示します。</p>
   </section>
 
   <!-- ネタ倉庫（ideas.json・非公開リポジトリ・読み取り専用） -->
@@ -148,59 +82,6 @@ input[type=file]{display:none}
     <p class="muted">ネタ倉庫は非公開の企画置き場です。この画面は見るだけで、登録・変更は友が倉庫側で行います。内容は公開の場へ出しません。</p>
   </section>
 
-  <!-- 追加・編集 -->
-  <section id="scrForm" class="screen" style="display:none">
-    <h2 id="formTitle">話を足す</h2>
-    <label>チャンネル</label>
-    <select id="fChannel">
-      <option value="east">イーストラジオ045</option>
-      <option value="fareast">Far East RADIO 045</option>
-      <option value="cross">EAST CROSS</option>
-    </select>
-    <label>話数（数字）</label>
-    <input id="fEp" type="number" min="1" step="1" inputmode="numeric">
-    <label>タイトル</label>
-    <input id="fTitle" type="text">
-    <label>公開予定日</label>
-    <input id="fDate" type="date">
-    <label>公開時刻</label>
-    <input id="fTime" type="time">
-    <label>状態</label>
-    <select id="fStatus">
-      <option value="making">制作中</option>
-      <option value="assembled">組み立て完了</option>
-      <option value="unlisted">限定公開・確認待ち</option>
-      <option value="published">公開済み</option>
-    </select>
-    <label>進行段階（済んだところ）</label>
-    <select id="fStageDone">
-      <option value="0">まだ何も済んでいない</option>
-      <option value="1">台本まで済み</option>
-      <option value="2">音声まで済み</option>
-      <option value="3">組み立てまで済み</option>
-      <option value="4">限定公開・確認まで済み</option>
-      <option value="5">公開まで済み（全部完了）</option>
-    </select>
-    <label>いま進めている段階</label>
-    <select id="fStageDoing">
-      <option value="-1">なし</option>
-      <option value="0">台本</option>
-      <option value="1">音声</option>
-      <option value="2">組み立て</option>
-      <option value="3">限定公開・確認</option>
-      <option value="4">公開</option>
-    </select>
-    <label>YouTubeのURL（公開・限定公開したら）</label>
-    <input id="fUrl" type="url" placeholder="https://youtu.be/...">
-    <label>メモ</label>
-    <textarea id="fMemo"></textarea>
-    <div class="toolbar row">
-      <button id="btnFormSave" class="primary">保存する</button>
-      <button id="btnFormCancel">やめる</button>
-      <button id="btnDelete" class="danger" style="display:none">この話を消す</button>
-    </div>
-  </section>
-
   <!-- 設定 -->
   <section id="scrSettings" class="screen" style="display:none">
     <header style="margin:-12px -12px 10px">
@@ -210,19 +91,8 @@ input[type=file]{display:none}
         <button class="update btn-update">↻ 更新</button>
       </div>
     </header>
-    <p id="dataCounts" class="muted"></p>
-    <h2>控えファイル</h2>
-    <p class="muted">予定データはこのiPhoneの中にだけ保存されます。ときどき控えファイルを出して、別の場所に置いておくと安心です。</p>
-    <div class="toolbar row">
-      <button id="btnExport">控えファイルを出す</button>
-      <label class="filebtn" for="backupFile">控えファイルから戻す</label>
-      <input type="file" id="backupFile" accept=".json,application/json">
-    </div>
-    <h2>自動控え（アプリの中）</h2>
-    <p class="muted">予定を変えるたびに、アプリの中に自動で控えが残ります（最新10世代）。</p>
-    <div id="snapshotList"></div>
     <h2>ネタ倉庫の読み取りキー</h2>
-    <p class="muted">ネタ倉庫（非公開の企画置き場）を見るためのキーです。読み取り専用キーです。失効したら新しいキーを作って入れ直してください。キーはこのiPhoneの中にだけ保存され、控えファイルには入りません。</p>
+    <p class="muted">ネタ倉庫（非公開の企画置き場）を見るためのキーです。読み取り専用キーです。失効したら新しいキーを作って入れ直してください。キーはこのiPhoneの中にだけ保存されます。</p>
     <label>読み取りキー</label>
     <input id="ideasKey" type="password" autocomplete="off" placeholder="github_pat_...">
     <div class="toolbar row">
@@ -230,12 +100,12 @@ input[type=file]{display:none}
       <button id="btnIdeasKeyClear">キーを消す</button>
     </div>
     <p id="ideasKeyState" class="muted"></p>
+    <h2>状態データについて</h2>
+    <p class="muted">公開スケジュールの状態と公開日は、AIチームの制作報告に合わせてモチが更新します。このアプリで編集する項目はありません。</p>
   </section>
 </main>
 <nav class="tabbar">
   <button id="tabList" class="on">スケジュール</button>
-  <button id="tabProd">制作予定</button>
-  <button id="tabProgress">進行状況</button>
   <button id="tabIdeas">ネタ倉庫</button>
   <button id="tabSettings">設定</button>
 </nav>
