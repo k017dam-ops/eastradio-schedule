@@ -24,7 +24,7 @@ const STATUSES = {
 const CHANNELS = {
   east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#3b82f6", color: "#3b82f6", tint: "rgba(59,130,246,.18)", sub: "日本語 ・ 火曜／金曜 19:00" },
   fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 19:00" },
-  shinen:  { label: "深淵の系譜",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
+  shinen:  { label: "時代の暗渠",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
   cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross"];
@@ -54,6 +54,8 @@ function fmtUpdated(iso) {
    それより先の未来は未定が通常のため空白にする（警告も出さない）。 */
 const EXPECTED_BY_DOW = { 0: [], 1: ["fareast"], 2: ["east"], 3: ["shinen"], 4: ["fareast"], 5: ["east"], 6: ["shinen"] };
 const MISSING_START = "2026-11-24";
+/* 対象外の枠：2026-12-01 east は第3話を 12/2 19:00 へ予約し直し済みのため未登録にしない（2026-12-02 レイナ指示「新しい予約したんだからいい」） */
+const MISSING_EXEMPT = { "2026-12-01|east": true };
 let calCursor = null;           // {y, m} 表示中の月（mは0始まり）
 let boardDataCache = null, boardStatsCache = null;
 function ymdOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
@@ -78,7 +80,7 @@ function missingSlots(items, fromYmd, toYmd) {
   let d = new Date(fromYmd + "T00:00:00"); const end = new Date(toYmd + "T00:00:00");
   while (d <= end) {
     const ymd = ymdOf(d);
-    for (const ch of expectedSlots(ymd)) if (firstDate[ch] && ymd >= firstDate[ch] && !have.has(ymd + "|" + ch)) out.push({ date: ymd, ch: ch });
+    for (const ch of expectedSlots(ymd)) if (firstDate[ch] && ymd >= firstDate[ch] && !MISSING_EXEMPT[ymd + "|" + ch] && !have.has(ymd + "|" + ch)) out.push({ date: ymd, ch: ch });
     d.setDate(d.getDate() + 1);
   }
   return out;
