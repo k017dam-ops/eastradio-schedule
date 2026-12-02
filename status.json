@@ -116,7 +116,7 @@
    "ch": "fareast",
    "date": "2026-12-14",
    "ep": 5,
-   "status": "audio",
+   "status": "scheduled",
    "time": "19:00",
    "title": "The Kid Who Defied Size: Norifumi Yamamoto"
   },
@@ -140,7 +140,7 @@
    "ch": "shinen",
    "date": "2026-12-05",
    "ep": 2,
-   "status": "video",
+   "status": "unlisted",
    "time": "19:00",
    "title": "総理大臣にならなかった権力者 ― 児玉誉士夫 ―"
   },
@@ -148,7 +148,7 @@
    "ch": "shinen",
    "date": null,
    "ep": 3,
-   "status": "audio",
+   "status": "unlisted",
    "time": "",
    "title": "戦犯容疑者から総理大臣へ ― 岸信介 ―"
   },
@@ -161,5 +161,5 @@
    "title": "日本をつくり変え、権力に呑まれた男 ― 田中角栄 ―"
   }
  ],
- "updated": "2026-12-02T10:50:00+09:00"
+ "updated": "2026-12-02T12:40:00+09:00"
 }
