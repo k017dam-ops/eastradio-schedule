@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:50:00+09:00",
+ "updated": "2026-12-04T05:06:21+09:00",
  "views": {
   "east:1": 41,
   "east:2": 7,
@@ -11,6 +11,7 @@
   "fareast:4": 0,
   "fareast:6": 0,
   "fareast:5": 0,
-  "shinen:1": 2
+  "shinen:1": 2,
+  "puroresu:1": 0
  }
 }
