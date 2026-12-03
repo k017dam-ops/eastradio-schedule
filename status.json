@@ -101,7 +101,7 @@
    "date": "2026-12-07",
    "ep": 3,
    "status": "scheduled",
-   "time": "19:00",
+   "time": "09:00",
    "title": "Before Pancrase and the UFC: The Origins of Shooto"
   },
   {
@@ -109,7 +109,7 @@
    "date": "2026-12-10",
    "ep": 4,
    "status": "scheduled",
-   "time": "19:00",
+   "time": "09:00",
    "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
   },
   {
@@ -117,7 +117,7 @@
    "date": "2026-12-14",
    "ep": 5,
    "status": "scheduled",
-   "time": "19:00",
+   "time": "09:00",
    "title": "The Kid Who Defied Size: Norifumi Yamamoto"
   },
   {
@@ -125,7 +125,7 @@
    "date": "2026-12-17",
    "ep": 6,
    "status": "unlisted",
-   "time": "19:00",
+   "time": "09:00",
    "title": "Why Japan Watches Fights on New Year's Eve"
   },
   {
@@ -156,10 +156,10 @@
    "ch": "shinen",
    "date": null,
    "ep": 4,
-   "status": "audio",
+   "status": "unlisted",
    "time": "",
    "title": "日本をつくり変え、権力に呑まれた男 ― 田中角栄 ―"
   }
  ],
- "updated": "2026-12-02T19:14:00+09:00"
+ "updated": "2026-12-03T16:50:00+09:00"
 }
