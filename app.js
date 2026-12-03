@@ -23,12 +23,13 @@ const STATUSES = {
 };
 const CHANNELS = {
   east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#3b82f6", color: "#3b82f6", tint: "rgba(59,130,246,.18)", sub: "日本語 ・ 火曜／金曜 19:00" },
-  fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 19:00" },
+  fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 9:00" },
   shinen:  { label: "時代の暗渠",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
   cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" },
-  puroresu:{ label: "プロレス黒書",       bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレスドキュメンタリー" }
+  puroresu:{ label: "プロレス黒書",       bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレスドキュメンタリー ・ 火曜／金曜" },
+  shikaku: { label: "真実の死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" }
 };
-const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu"];
+const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu", "shikaku"];
 const STATUS_CACHE_LS = "eastradio-schedule-status-cache";
 
 function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -50,10 +51,10 @@ function fmtUpdated(iso) {
 
 /* ----- 月間公開カレンダー（2026-12-02 友依頼） -----
    正本は status.json のみ。カレンダー専用データは作らない。
-   基本公開曜日：月=fareast／火=east／水=shinen／木=fareast／金=east／土=shinen／日=なし、19:00。
+   基本公開曜日：日=shikaku／月=fareast／火=puroresu／水=shinen／木=fareast／金=puroresu／土=shinen（2026-12-03の新体制）。
    未登録の判定範囲：データ開始日(2026-11-24)から「今日+7日」まで。
    それより先の未来は未定が通常のため空白にする（警告も出さない）。 */
-const EXPECTED_BY_DOW = { 0: [], 1: ["fareast"], 2: ["east"], 3: ["shinen"], 4: ["fareast"], 5: ["east"], 6: ["shinen"] };
+const EXPECTED_BY_DOW = { 0: ["shikaku"], 1: ["fareast"], 2: ["puroresu"], 3: ["shinen"], 4: ["fareast"], 5: ["puroresu"], 6: ["shinen"] };
 const MISSING_START = "2026-11-24";
 /* 対象外の枠：2026-12-01 east は第3話を 12/2 19:00 へ予約し直し済みのため未登録にしない（2026-12-02 レイナ指示「新しい予約したんだからいい」） */
 const MISSING_EXEMPT = { "2026-12-01|east": true };
