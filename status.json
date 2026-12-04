@@ -116,26 +116,26 @@
       "ch": "puroresu",
       "date": "2026-12-08",
       "ep": 2,
-      "status": "assembled",
-      "time": "",
+      "status": "scheduled",
+      "time": "17:00",
       "title": "三沢光晴はなぜ全日本プロレスを去ったのか｜2000年、大量離脱の真相"
     },
     {
       "ch": "shikaku",
+      "date": "2026-12-06",
       "ep": 1,
       "status": "assembled",
-      "date": "2026-12-06",
       "time": "",
       "title": "別府ひき逃げ事件｜なぜ、容疑者は今も見つからないのか"
     },
     {
       "ch": "shikaku",
+      "date": "2026-12-13",
       "ep": 2,
       "status": "unlisted",
-      "date": "2026-12-13",
       "time": "18:00",
       "title": "世田谷一家殺害事件｜指紋もDNAもあるのに、なぜ犯人にたどり着けないのか"
     }
   ],
-  "updated": "2026-12-04T15:05:42+09:00"
+  "updated": "2026-12-04T21:41:48+09:00"
 }
