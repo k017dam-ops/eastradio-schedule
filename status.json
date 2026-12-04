@@ -122,8 +122,16 @@
     },
     {
       "ch": "puroresu",
-      "date": null,
+      "date": "2026-12-11",
       "ep": 4,
+      "status": "script_done",
+      "time": "",
+      "title": "なぜ日本人はスタン・ハンセンを愛したのか？｜不沈艦伝説"
+    },
+    {
+      "ch": "puroresu",
+      "date": null,
+      "ep": 5,
       "status": "script_done",
       "time": "",
       "title": "力道山刺傷事件｜テレビが生んだ国民的ヒーローの最期"
@@ -131,7 +139,7 @@
     {
       "ch": "puroresu",
       "date": null,
-      "ep": 5,
+      "ep": 6,
       "status": "script_done",
       "time": "",
       "title": "SWSはなぜ崩壊したのか｜巨額の資金でも救えなかったプロレス団体"
@@ -153,5 +161,5 @@
       "title": "世田谷一家殺害事件｜指紋もDNAもあるのに、なぜ犯人にたどり着けないのか"
     }
   ],
-  "updated": "2026-12-05T06:29:17+09:00"
+  "updated": "2026-12-05T07:20:55+09:00"
 }
