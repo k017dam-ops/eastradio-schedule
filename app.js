@@ -145,7 +145,8 @@ function renderCalendar(items) {
   if (!calCursor) calCursor = { y: now.getFullYear(), m: now.getMonth() };
   document.getElementById("calMonthTitle").textContent = calCursor.y + "年" + (calCursor.m + 1) + "月";
   const byDate = {};
-  items.forEach(e => { if (e && e.date) { (byDate[e.date] = byDate[e.date] || []).push(e); } });
+  /* 廃止済みチャンネルはカレンダーにも出さない（2026-12-05 レイナ指示）。データ自体は status.json に残す */
+  items.forEach(e => { if (e && e.date && !ABOLISHED_CH.includes(e.ch)) { (byDate[e.date] = byDate[e.date] || []).push(e); } });
   const miss = {};
   missingSlots(items, MISSING_START, horizonYmd()).forEach(s => { (miss[s.date] = miss[s.date] || []).push(s.ch); });
   const first = new Date(calCursor.y, calCursor.m, 1);
