@@ -29,10 +29,13 @@ const CHANNELS = {
   fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 9:00" },
   shinen:  { label: "時代の暗渠",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
   cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" },
-  puroresu:{ label: "プロレス黒書",       bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレスドキュメンタリー ・ 火曜／金曜" },
-  shikaku: { label: "真実の死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" }
+  puroresu:{ label: "プロレス浪漫飛行",   bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレス ・ 火曜／金曜 17:00" },
+  shikaku: { label: "真実の死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" },
+  moshimo: { label: "もしもの世界",       bg: "#e0e7ff", fg: "#312e81", bar: "#4338ca", color: "#4338ca", tint: "rgba(67,56,202,.16)", sub: "日本語 ・ 新番組（立ち上げ中）" }
 };
-const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu", "shikaku"];
+const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu", "shikaku", "moshimo"];
+/* 廃止済みチャンネル（2026-12-05 レイナ決定で shinen・shikaku も廃止）：主一覧と公開予定一覧に出さない。データ自体は残し、カレンダーには残る */
+const ABOLISHED_CH = ["east", "shinen", "shikaku"];
 const STATUS_CACHE_LS = "eastradio-schedule-status-cache";
 
 function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -57,7 +60,7 @@ function fmtUpdated(iso) {
    基本公開曜日：日=shikaku／月=fareast／火=puroresu／水=shinen／木=fareast／金=puroresu／土=shinen（2026-12-03の新体制）。
    未登録の判定範囲：データ開始日(2026-11-24)から「今日+7日」まで。
    それより先の未来は未定が通常のため空白にする（警告も出さない）。 */
-const EXPECTED_BY_DOW = { 0: ["shikaku"], 1: ["fareast"], 2: ["puroresu"], 3: ["shinen"], 4: ["fareast"], 5: ["puroresu"], 6: ["shinen"] };
+const EXPECTED_BY_DOW = { 0: [], 1: ["fareast"], 2: ["puroresu"], 3: [], 4: ["fareast"], 5: ["puroresu"], 6: [] };
 const MISSING_START = "2026-11-24";
 /* 対象外の枠：2026-12-01 east は第3話を 12/2 19:00 へ予約し直し済みのため未登録にしない（2026-12-02 レイナ指示「新しい予約したんだからいい」） */
 const MISSING_EXEMPT = { "2026-12-01|east": true };
@@ -206,8 +209,8 @@ function renderWarnings(items) {
 }
 function renderPublishList(items, stats) {
   const box = document.getElementById("publishList");
-  /* 廃止済みの east は主一覧に出さない（データ自体は残し、カレンダーには残る） */
-  const dated = items.filter(e => e && e.date && e.ch !== "east").slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch));
+  /* 廃止済みチャンネルは主一覧に出さない（データ自体は残し、カレンダーには残る） */
+  const dated = items.filter(e => e && e.date && !ABOLISHED_CH.includes(e.ch)).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch));
   if (!dated.length) { box.innerHTML = '<p class="muted">公開日が決まっている話はありません。</p>'; return; }
   box.innerHTML = dated.map(e => {
     const c = CHANNELS[e.ch] || {}; const st = statusOf(e);
@@ -280,10 +283,10 @@ function renderBoard(data, notice, stats) {
   /* 制作進捗一覧：公開済みは除外する（公開履歴はカレンダーと公開予定一覧に残る。2026-12-02 友依頼）
      廃止済みの east も主一覧から外す（2026-12-05 レイナ指示。データ自体は残し、カレンダーには残る）
      一覧の各カードに出すのは 話数・タイトル・状態チップ・公開日・再生数 だけ */
-  const visible = items.filter(e => e && e.status !== "published" && e.ch !== "east");
+  const visible = items.filter(e => e && e.status !== "published" && !ABOLISHED_CH.includes(e.ch));
   let html = "";
   for (const key of CHANNEL_ORDER) {
-    if (key === "east") continue;
+    if (ABOLISHED_CH.includes(key)) continue;
     const group = visible.filter(e => e && e.ch === key).sort((a, b) => (Number(a.ep) || 0) - (Number(b.ep) || 0));
     if (!group.length) continue;
     const c = CHANNELS[key];
