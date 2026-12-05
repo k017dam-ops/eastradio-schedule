@@ -4,7 +4,7 @@
       "ch": "east",
       "date": "2026-11-24",
       "ep": 1,
-      "status": "published",
+      "status": "unlisted",
       "time": "19:00",
       "title": "顔には出さないけど、ゴリラーマンが好きだった。"
     },
@@ -12,7 +12,7 @@
       "ch": "east",
       "date": "2026-11-27",
       "ep": 2,
-      "status": "published",
+      "status": "unlisted",
       "time": "19:00",
       "title": "『青空』を、何度も巻き戻した"
     },
@@ -97,6 +97,14 @@
       "title": "田中角栄｜日本をつくり変え、権力に呑まれた男"
     },
     {
+      "ch": "shinen",
+      "date": null,
+      "ep": 5,
+      "status": "script_done",
+      "time": "",
+      "title": "笹川良一｜政界の外で、巨大な力を築いた男"
+    },
+    {
       "ch": "puroresu",
       "date": "2026-12-02",
       "ep": 1,
@@ -116,8 +124,8 @@
       "ch": "puroresu",
       "date": "2026-12-08",
       "ep": 3,
-      "status": "script_writing",
-      "time": "",
+      "status": "script_done",
+      "time": "17:00",
       "title": "三沢光晴はなぜ全日本を去り、なぜノアをつくったのか？"
     },
     {
@@ -125,7 +133,7 @@
       "date": "2026-12-11",
       "ep": 4,
       "status": "script_done",
-      "time": "",
+      "time": "17:00",
       "title": "なぜ日本人はスタン・ハンセンを愛したのか？｜不沈艦伝説"
     },
     {
@@ -161,5 +169,5 @@
       "title": "世田谷一家殺害事件｜指紋もDNAもあるのに、なぜ犯人にたどり着けないのか"
     }
   ],
-  "updated": "2026-12-05T07:20:55+09:00"
+  "updated": "2026-12-05T09:31:39+09:00"
 }
