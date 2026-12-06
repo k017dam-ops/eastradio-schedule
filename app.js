@@ -31,7 +31,7 @@ const CHANNELS = {
   cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" },
   puroresu:{ label: "プロレス浪漫飛行",   bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレス ・ 火曜／金曜 17:00" },
   shikaku: { label: "真実の死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" },
-  moshimo: { label: "もしもの世界",       bg: "#e0e7ff", fg: "#312e81", bar: "#4338ca", color: "#4338ca", tint: "rgba(67,56,202,.16)", sub: "日本語 ・ 新番組（立ち上げ中）" }
+  moshimo: { label: "空想科学特区",       bg: "#e0e7ff", fg: "#312e81", bar: "#4338ca", color: "#4338ca", tint: "rgba(67,56,202,.16)", sub: "日本語 ・ 水・土 17:00" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu", "shikaku", "moshimo"];
 /* 廃止済みチャンネル（2026-12-05 レイナ決定で shinen・shikaku も廃止）：主一覧と公開予定一覧に出さない。データ自体は残し、カレンダーには残る */
