@@ -44,7 +44,7 @@
    "ch": "fareast",
    "date": "2026-12-10",
    "ep": 4,
-   "status": "scheduled",
+   "status": "video",
    "time": "09:00",
    "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
   },
@@ -52,7 +52,7 @@
    "ch": "fareast",
    "date": "2026-12-14",
    "ep": 5,
-   "status": "scheduled",
+   "status": "video",
    "time": "09:00",
    "title": "Kid Yamamoto: The Fighter Who Defied Size"
   },
@@ -124,22 +124,30 @@
    "ch": "puroresu",
    "date": "2026-12-08",
    "ep": 3,
-   "status": "scheduled",
+   "status": "assembled",
    "time": "17:00",
-   "title": "三沢光晴と川田利明｜終わらなかったライバル物語"
+   "title": "三沢光晴と川田利明 ――終わらなかったライバル物語"
   },
   {
    "ch": "puroresu",
    "date": "2026-12-11",
    "ep": 4,
-   "status": "script_done",
+   "status": "video",
    "time": "17:00",
-   "title": "なぜ日本人はスタン・ハンセンを愛したのか？｜不沈艦伝説"
+   "title": "スタン・ハンセン｜僕らは歳を重ねて、不沈艦の偉大さを知った。"
   },
   {
    "ch": "puroresu",
    "date": null,
    "ep": 5,
+   "status": "assembled",
+   "time": "",
+   "title": "僕らは、格闘技が生まれる瞬間を見ていた。――UWFからパンクラスへ"
+  },
+  {
+   "ch": "puroresu",
+   "date": null,
+   "ep": 6,
    "status": "script_done",
    "time": "",
    "title": "力道山刺傷事件｜テレビが生んだ国民的ヒーローの最期"
@@ -147,7 +155,7 @@
   {
    "ch": "puroresu",
    "date": null,
-   "ep": 6,
+   "ep": 7,
    "status": "script_done",
    "time": "",
    "title": "SWSはなぜ崩壊したのか｜巨額の資金でも救えなかったプロレス団体"
@@ -172,18 +180,34 @@
    "ch": "moshimo",
    "date": null,
    "ep": 1,
-   "status": "script_done",
+   "status": "assembled",
    "time": "",
    "title": "格闘技の果てに、範馬勇次郎はいるのか。"
   },
   {
-   "ch": "fareast",
-   "ep": 7,
-   "status": "audio",
+   "ch": "moshimo",
    "date": null,
+   "ep": 2,
+   "status": "assembled",
+   "time": "",
+   "title": "恐竜が絶滅しなかったら、2026年の地球はどうなっていたのか？"
+  },
+  {
+   "ch": "moshimo",
+   "date": null,
+   "ep": 3,
+   "status": "audio",
+   "time": "",
+   "title": "ドラえもんが実在したら、日本経済は崩壊するのか？"
+  },
+  {
+   "ch": "fareast",
+   "date": null,
+   "ep": 7,
+   "status": "assembled",
    "time": "",
    "title": "The Last Emperor: How Fedor Ruled PRIDE and Never Fought in the UFC"
   }
  ],
- "updated": "2026-12-06T18:51:00+09:00"
+ "updated": "2026-12-07T03:50:40+09:00"
 }
