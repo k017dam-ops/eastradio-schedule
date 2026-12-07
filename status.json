@@ -201,29 +201,21 @@
    "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
   },
   {
-   "ch": "puroresu",
-   "date": null,
-   "ep": 7,
-   "status": "script_done",
-   "time": "",
-   "title": "力道山刺傷事件｜テレビが生んだ国民的ヒーローの最期"
-  },
-  {
-   "ch": "puroresu",
-   "date": null,
-   "ep": 8,
-   "status": "script_done",
-   "time": "",
-   "title": "SWSはなぜ崩壊したのか｜巨額の資金でも救えなかったプロレス団体"
-  },
-  {
    "ch": "moshimo",
    "date": "2026-12-19",
    "ep": 4,
    "status": "script_done",
    "time": "17:00",
    "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？"
+  },
+  {
+   "ch": "puroresu",
+   "date": null,
+   "ep": 7,
+   "status": "script_writing",
+   "time": "",
+   "title": "なぜプロレスラーは、総合格闘技に挑んだのか。"
   }
  ],
- "updated": "2026-12-07T03:07:16.137Z"
+ "updated": "2026-12-07T03:18:02.894Z"
 }
