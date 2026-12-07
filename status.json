@@ -1,221 +1,221 @@
 {
- "episodes": [
-  {
-   "ch": "east",
-   "date": "2026-11-24",
-   "ep": 1,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "顔には出さないけど、ゴリラーマンが好きだった。"
-  },
-  {
-   "ch": "east",
-   "date": "2026-11-27",
-   "ep": 2,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "『青空』を、何度も巻き戻した"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-11-30",
-   "ep": 1,
-   "status": "published",
-   "time": "19:00",
-   "title": "Kazushi Sakuraba: The Gracie Hunter"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-12-03",
-   "ep": 2,
-   "status": "published",
-   "time": "19:00",
-   "title": "Japan Had MMA Before the UFC: The Birth of Pancrase"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-12-07",
-   "ep": 3,
-   "status": "published",
-   "time": "09:00",
-   "title": "How Tiger Mask Helped Pioneer MMA: The Birth of Shooto"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-12-10",
-   "ep": 4,
-   "status": "video",
-   "time": "09:00",
-   "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-12-14",
-   "ep": 5,
-   "status": "video",
-   "time": "09:00",
-   "title": "Kid Yamamoto: The Fighter Who Defied Size"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-12-17",
-   "ep": 6,
-   "status": "unlisted",
-   "time": "09:00",
-   "title": "Why Japan Watches Fights on New Year's Eve"
-  },
-  {
-   "ch": "shinen",
-   "date": "2026-12-02",
-   "ep": 1,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "正力松太郎――新聞、テレビ、野球、原子力をつないだ男"
-  },
-  {
-   "ch": "shinen",
-   "date": "2026-12-05",
-   "ep": 2,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "児玉誉士夫｜総理大臣にならなかった権力者"
-  },
-  {
-   "ch": "shinen",
-   "date": "2026-12-09",
-   "ep": 3,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "岸信介｜戦犯容疑者から総理大臣へ"
-  },
-  {
-   "ch": "shinen",
-   "date": "2026-12-12",
-   "ep": 4,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "田中角栄｜日本をつくり変え、権力に呑まれた男"
-  },
-  {
-   "ch": "shinen",
-   "date": null,
-   "ep": 5,
-   "status": "script_done",
-   "time": "",
-   "title": "笹川良一｜政界の外で、巨大な力を築いた男"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-02",
-   "ep": 1,
-   "status": "published",
-   "time": "19:00",
-   "title": "プロレスで一番印象に残っている入場シーン"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-04",
-   "ep": 2,
-   "status": "published",
-   "time": "17:00",
-   "title": "橋本真也vs小川直也｜プロレス史を変えた「1・4事変」"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-08",
-   "ep": 3,
-   "status": "assembled",
-   "time": "17:00",
-   "title": "三沢光晴と川田利明 ――終わらなかったライバル物語"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-11",
-   "ep": 4,
-   "status": "video",
-   "time": "17:00",
-   "title": "スタン・ハンセン｜僕らは歳を重ねて、不沈艦の偉大さを知った。"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-15",
-   "ep": 5,
-   "status": "video",
-   "time": "17:00",
-   "title": "僕らは、格闘技が生まれる瞬間を見ていた。――UWFからパンクラスへ"
-  },
-  {
-   "ch": "shikaku",
-   "date": "2026-12-06",
-   "ep": 1,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "別府ひき逃げ事件｜なぜ、容疑者は今も見つからないのか"
-  },
-  {
-   "ch": "shikaku",
-   "date": "2026-12-13",
-   "ep": 2,
-   "status": "unlisted",
-   "time": "18:00",
-   "title": "世田谷一家殺害事件｜指紋もDNAもあるのに、なぜ犯人にたどり着けないのか"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-09",
-   "ep": 1,
-   "status": "scheduled",
-   "time": "17:00",
-   "title": "格闘技の果てに、範馬勇次郎はいるのか。"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-12",
-   "ep": 2,
-   "status": "scheduled",
-   "time": "17:00",
-   "title": "恐竜が絶滅しなかったら、2026年の地球はどうなっていたのか？"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-16",
-   "ep": 3,
-   "status": "scheduled",
-   "time": "17:00",
-   "title": "ドラえもんが実在したら、日本経済は崩壊するのか？"
-  },
-  {
-   "ch": "fareast",
-   "date": "2026-12-21",
-   "ep": 7,
-   "status": "script_done",
-   "time": "09:00",
-   "title": "What Made Fedor Emelianenko So Dangerous?"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-18",
-   "ep": 6,
-   "status": "script_done",
-   "time": "17:00",
-   "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
-  },
-  {
-   "ch": "moshimo",
-   "date": null,
-   "ep": 4,
-   "status": "assembled",
-   "time": "",
-   "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？"
-  },
-  {
-   "ch": "puroresu",
-   "date": null,
-   "ep": 7,
-   "status": "script_done",
-   "time": "",
-   "title": "なぜプロレスラーは、総合格闘技に挑んだのか。"
-  }
- ],
- "updated": "2026-12-07T20:38:45.979Z"
+  "episodes": [
+    {
+      "ch": "east",
+      "date": "2026-11-24",
+      "ep": 1,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "顔には出さないけど、ゴリラーマンが好きだった。"
+    },
+    {
+      "ch": "east",
+      "date": "2026-11-27",
+      "ep": 2,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "『青空』を、何度も巻き戻した"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-11-30",
+      "ep": 1,
+      "status": "published",
+      "time": "19:00",
+      "title": "Kazushi Sakuraba: The Gracie Hunter"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-03",
+      "ep": 2,
+      "status": "published",
+      "time": "19:00",
+      "title": "Japan Had MMA Before the UFC: The Birth of Pancrase"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-07",
+      "ep": 3,
+      "status": "published",
+      "time": "09:00",
+      "title": "How Tiger Mask Helped Pioneer MMA: The Birth of Shooto"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-10",
+      "ep": 4,
+      "status": "video",
+      "time": "09:00",
+      "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-14",
+      "ep": 5,
+      "status": "video",
+      "time": "09:00",
+      "title": "Kid Yamamoto: The Fighter Who Defied Size"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-17",
+      "ep": 6,
+      "status": "unlisted",
+      "time": "09:00",
+      "title": "Why Japan Watches Fights on New Year's Eve"
+    },
+    {
+      "ch": "shinen",
+      "date": "2026-12-02",
+      "ep": 1,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "正力松太郎――新聞、テレビ、野球、原子力をつないだ男"
+    },
+    {
+      "ch": "shinen",
+      "date": "2026-12-05",
+      "ep": 2,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "児玉誉士夫｜総理大臣にならなかった権力者"
+    },
+    {
+      "ch": "shinen",
+      "date": "2026-12-09",
+      "ep": 3,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "岸信介｜戦犯容疑者から総理大臣へ"
+    },
+    {
+      "ch": "shinen",
+      "date": "2026-12-12",
+      "ep": 4,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "田中角栄｜日本をつくり変え、権力に呑まれた男"
+    },
+    {
+      "ch": "shinen",
+      "date": null,
+      "ep": 5,
+      "status": "script_done",
+      "time": "",
+      "title": "笹川良一｜政界の外で、巨大な力を築いた男"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-02",
+      "ep": 1,
+      "status": "published",
+      "time": "19:00",
+      "title": "プロレスで一番印象に残っている入場シーン"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-04",
+      "ep": 2,
+      "status": "published",
+      "time": "17:00",
+      "title": "橋本真也vs小川直也｜プロレス史を変えた「1・4事変」"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-08",
+      "ep": 3,
+      "status": "assembled",
+      "time": "17:00",
+      "title": "三沢光晴と川田利明 ――終わらなかったライバル物語"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-11",
+      "ep": 4,
+      "status": "video",
+      "time": "17:00",
+      "title": "スタン・ハンセン｜僕らは歳を重ねて、不沈艦の偉大さを知った。"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-15",
+      "ep": 5,
+      "status": "video",
+      "time": "17:00",
+      "title": "僕らは、格闘技が生まれる瞬間を見ていた。――UWFからパンクラスへ"
+    },
+    {
+      "ch": "shikaku",
+      "date": "2026-12-06",
+      "ep": 1,
+      "status": "unlisted",
+      "time": "19:00",
+      "title": "別府ひき逃げ事件｜なぜ、容疑者は今も見つからないのか"
+    },
+    {
+      "ch": "shikaku",
+      "date": "2026-12-13",
+      "ep": 2,
+      "status": "unlisted",
+      "time": "18:00",
+      "title": "世田谷一家殺害事件｜指紋もDNAもあるのに、なぜ犯人にたどり着けないのか"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-09",
+      "ep": 1,
+      "status": "scheduled",
+      "time": "17:00",
+      "title": "格闘技の果てに、範馬勇次郎はいるのか。"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-12",
+      "ep": 2,
+      "status": "scheduled",
+      "time": "17:00",
+      "title": "恐竜が絶滅しなかったら、2026年の地球はどうなっていたのか？"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-16",
+      "ep": 3,
+      "status": "scheduled",
+      "time": "17:00",
+      "title": "ドラえもんが実在したら、日本経済は崩壊するのか？"
+    },
+    {
+      "ch": "fareast",
+      "date": null,
+      "ep": 7,
+      "status": "script_done",
+      "time": "",
+      "title": "What Made Fedor Emelianenko So Dangerous?"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-18",
+      "ep": 6,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-19",
+      "ep": 4,
+      "status": "assembled",
+      "time": "17:00",
+      "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2026-12-22",
+      "ep": 7,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "なぜプロレスラーは、総合格闘技に挑んだのか。"
+    }
+  ],
+  "updated": "2026-12-07T11:48:24.000Z"
 }
