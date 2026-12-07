@@ -36,7 +36,7 @@
    "ch": "fareast",
    "date": "2026-12-07",
    "ep": 3,
-   "status": "scheduled",
+   "status": "published",
    "time": "09:00",
    "title": "How Tiger Mask Helped Pioneer MMA: The Birth of Shooto"
   },
@@ -194,12 +194,28 @@
   },
   {
    "ch": "puroresu",
-   "date": null,
+   "date": "2026-12-18",
    "ep": 6,
    "status": "script_done",
-   "time": "",
+   "time": "17:00",
    "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
+  },
+  {
+   "ch": "puroresu",
+   "date": null,
+   "ep": 7,
+   "status": "script_done",
+   "time": "",
+   "title": "力道山刺傷事件｜テレビが生んだ国民的ヒーローの最期"
+  },
+  {
+   "ch": "puroresu",
+   "date": null,
+   "ep": 8,
+   "status": "script_done",
+   "time": "",
+   "title": "SWSはなぜ崩壊したのか｜巨額の資金でも救えなかったプロレス団体"
   }
  ],
- "updated": "2026-12-06T19:41:22.933+00:00"
+ "updated": "2026-12-07T09:10:00+09:00"
 }
