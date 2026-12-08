@@ -124,7 +124,7 @@
    "ch": "puroresu",
    "date": "2026-12-08",
    "ep": 3,
-   "status": "assembled",
+   "status": "published",
    "time": "17:00",
    "title": "三沢光晴と川田利明 ――終わらなかったライバル物語"
   },
@@ -226,11 +226,19 @@
   },
   {
    "ch": "fareast",
+   "date": "2026-12-24",
    "ep": 8,
    "status": "script_writing",
-   "date": "2026-12-24",
    "time": "09:00",
    "title": "Why Don Frye and Takayama Refused to Back Down"
+  },
+  {
+   "ch": "puroresu",
+   "date": "2026-12-25",
+   "ep": 8,
+   "status": "script_done",
+   "time": "17:00",
+   "title": "なぜプロレスラーは身体を大きくしなくなったのか――強さの象徴は、どう変わったのか"
   }
  ],
  "updated": "2026-12-08T18:12:00+09:00"
