@@ -132,7 +132,7 @@
    "ch": "puroresu",
    "date": "2026-12-11",
    "ep": 4,
-   "status": "video",
+   "status": "assembled",
    "time": "17:00",
    "title": "スタン・ハンセン｜僕らは歳を重ねて、不沈艦の偉大さを知った。"
   },
@@ -140,7 +140,7 @@
    "ch": "puroresu",
    "date": "2026-12-15",
    "ep": 5,
-   "status": "video",
+   "status": "assembled",
    "time": "17:00",
    "title": "僕らは、格闘技が生まれる瞬間を見ていた。――UWFからパンクラスへ"
   },
@@ -196,7 +196,7 @@
    "ch": "puroresu",
    "date": "2026-12-18",
    "ep": 6,
-   "status": "script_done",
+   "status": "audio",
    "time": "17:00",
    "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
   },
@@ -236,10 +236,10 @@
    "ch": "puroresu",
    "date": "2026-12-25",
    "ep": 8,
-   "status": "script_done",
+   "status": "audio",
    "time": "17:00",
    "title": "なぜプロレスラーは身体を大きくしなくなったのか――強さの象徴は、どう変わったのか"
   }
  ],
- "updated": "2026-12-08T18:12:00+09:00"
+ "updated": "2026-12-09T06:42:35+09:00"
 }
