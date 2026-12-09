@@ -236,10 +236,18 @@
       "ch": "moshimo",
       "date": "2026-12-26",
       "ep": 6,
-      "status": "script_done",
+      "status": "script_writing",
       "time": "17:00",
-      "title": "現代の技術でクフ王の大ピラミッドを建てたら"
+      "title": "現代の建設技術は、4500年前のピラミッドを超えられるのか？"
+    },
+    {
+      "ch": "puroresu",
+      "ep": 8,
+      "status": "script_writing",
+      "date": null,
+      "time": "",
+      "title": "なぜプロレスラーは身体を大きくしなくなったのか"
     }
   ],
-  "updated": "2026-12-09T17:15:00+09:00"
+  "updated": "2026-12-10T00:18:56+09:00"
 }
