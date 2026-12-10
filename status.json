@@ -251,7 +251,7 @@
   {
    "ch": "fareast",
    "ep": 9,
-   "status": "audio",
+   "status": "unlisted",
    "date": "2026-12-28",
    "time": "09:00",
    "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
@@ -281,5 +281,5 @@
    "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
   }
  ],
- "updated": "2026-12-10T18:47:00+09:00"
+ "updated": "2026-12-10T19:02:00+09:00"
 }
