@@ -44,7 +44,7 @@
    "ch": "fareast",
    "date": "2026-12-10",
    "ep": 4,
-   "status": "scheduled",
+   "status": "published",
    "time": "09:00",
    "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie"
   },
@@ -251,11 +251,11 @@
   {
    "ch": "fareast",
    "ep": 9,
-   "status": "script_done",
+   "status": "audio",
    "date": "2026-12-28",
    "time": "09:00",
    "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
   }
  ],
- "updated": "2026-12-10T16:47:00+09:00"
+ "updated": "2026-12-10T16:50:00+09:00"
 }
