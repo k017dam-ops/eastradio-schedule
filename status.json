@@ -65,44 +65,100 @@
    "title": "Why Japan Watches Fights on New Year's Eve"
   },
   {
-   "ch": "shinen",
-   "date": "2026-12-02",
-   "ep": 1,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "正力松太郎――新聞、テレビ、野球、原子力をつないだ男"
+   "ch": "fareast",
+   "date": "2026-12-21",
+   "ep": 7,
+   "status": "scheduled",
+   "time": "9:00",
+   "title": "The Last Emperor: How Fedor Ruled PRIDE and Never Fought in the UFC"
   },
   {
-   "ch": "shinen",
-   "date": "2026-12-05",
-   "ep": 2,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "児玉誉士夫｜総理大臣にならなかった権力者"
+   "ch": "fareast",
+   "ep": 8,
+   "status": "script_writing",
+   "date": "2026-12-24",
+   "time": "09:00",
+   "title": "Why Don Frye and Takayama Refused to Back Down"
   },
   {
-   "ch": "shinen",
+   "ch": "fareast",
+   "ep": 9,
+   "status": "unlisted",
+   "date": "2026-12-28",
+   "time": "09:00",
+   "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
+  },
+  {
+   "ch": "fareast",
+   "ep": 10,
+   "status": "script_writing",
+   "date": "2026-12-31",
+   "time": "09:00",
+   "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
+  },
+  {
+   "ch": "moshimo",
    "date": "2026-12-09",
-   "ep": 3,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "岸信介｜戦犯容疑者から総理大臣へ"
+   "ep": 1,
+   "status": "published",
+   "time": "17:00",
+   "title": "格闘技の果てに、範馬勇次郎はいるのか。"
   },
   {
-   "ch": "shinen",
+   "ch": "moshimo",
    "date": "2026-12-12",
-   "ep": 4,
-   "status": "unlisted",
-   "time": "19:00",
-   "title": "田中角栄｜日本をつくり変え、権力に呑まれた男"
+   "ep": 2,
+   "status": "scheduled",
+   "time": "17:00",
+   "title": "恐竜の絶滅がなかったら、2026年の地球はどうなっていたのか？"
   },
   {
-   "ch": "shinen",
-   "date": null,
+   "ch": "moshimo",
+   "date": "2026-12-16",
+   "ep": 3,
+   "status": "scheduled",
+   "time": "17:00",
+   "title": "ドラえもんが実在したら、日本経済は崩壊するのか？"
+  },
+  {
+   "ch": "moshimo",
+   "date": "2026-12-19",
+   "ep": 4,
+   "status": "scheduled",
+   "time": "17:00",
+   "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？"
+  },
+  {
+   "ch": "moshimo",
+   "date": "2026-12-23",
    "ep": 5,
    "status": "script_done",
+   "time": "17:00",
+   "title": "もし人類が100年後のニュースを受信できたら？"
+  },
+  {
+   "ch": "moshimo",
+   "date": "2026-12-26",
+   "ep": 6,
+   "status": "script_writing",
+   "time": "17:00",
+   "title": "現代の建設技術は、4500年前のピラミッドを超えられるのか？"
+  },
+  {
+   "ch": "moshimo",
+   "date": "2026-12-30",
+   "ep": 7,
+   "status": "script_writing",
+   "time": "17:00",
+   "title": "初夢を自由に操ることは科学的に可能なのか？"
+  },
+  {
+   "ch": "moshimo",
+   "date": null,
+   "ep": 8,
+   "status": "script_done",
    "time": "",
-   "title": "笹川良一｜政界の外で、巨大な力を築いた男"
+   "title": "本物のガンダムを作ったら、戦車より強いのか？"
   },
   {
    "ch": "puroresu",
@@ -145,6 +201,38 @@
    "title": "僕らは、格闘技が生まれる瞬間を見ていた。――UWFからパンクラスへ"
   },
   {
+   "ch": "puroresu",
+   "date": "2026-12-18",
+   "ep": 6,
+   "status": "audio",
+   "time": "17:00",
+   "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
+  },
+  {
+   "ch": "puroresu",
+   "date": "2026-12-22",
+   "ep": 7,
+   "status": "script_done",
+   "time": "17:00",
+   "title": "なぜプロレスラーは、総合格闘技に挑んだのか。"
+  },
+  {
+   "ch": "puroresu",
+   "ep": 8,
+   "status": "audio",
+   "date": "2026-12-25",
+   "time": "17:00",
+   "title": "なぜプロレスラーは身体を大きくしなくなったのか――強さの象徴は、どう変わったのか"
+  },
+  {
+   "ch": "puroresu",
+   "ep": 9,
+   "status": "script_done",
+   "date": "2026-12-29",
+   "time": "17:00",
+   "title": "なぜ昔のプロレスは怖かったのか"
+  },
+  {
    "ch": "shikaku",
    "date": "2026-12-06",
    "ep": 1,
@@ -161,132 +249,44 @@
    "title": "世田谷一家殺害事件｜指紋もDNAもあるのに、なぜ犯人にたどり着けないのか"
   },
   {
-   "ch": "moshimo",
-   "date": "2026-12-09",
+   "ch": "shinen",
+   "date": "2026-12-02",
    "ep": 1,
-   "status": "published",
-   "time": "17:00",
-   "title": "格闘技の果てに、範馬勇次郎はいるのか。"
+   "status": "unlisted",
+   "time": "19:00",
+   "title": "正力松太郎――新聞、テレビ、野球、原子力をつないだ男"
   },
   {
-   "ch": "moshimo",
-   "date": "2026-12-12",
+   "ch": "shinen",
+   "date": "2026-12-05",
    "ep": 2,
-   "status": "scheduled",
-   "time": "17:00",
-   "title": "恐竜の絶滅がなかったら、2026年の地球はどうなっていたのか？"
+   "status": "unlisted",
+   "time": "19:00",
+   "title": "児玉誉士夫｜総理大臣にならなかった権力者"
   },
   {
-   "ch": "moshimo",
-   "date": "2026-12-16",
+   "ch": "shinen",
+   "date": "2026-12-09",
    "ep": 3,
-   "status": "scheduled",
-   "time": "17:00",
-   "title": "ドラえもんが実在したら、日本経済は崩壊するのか？"
+   "status": "unlisted",
+   "time": "19:00",
+   "title": "岸信介｜戦犯容疑者から総理大臣へ"
   },
   {
-   "ch": "fareast",
-   "date": "2026-12-21",
-   "ep": 7,
-   "status": "scheduled",
-   "time": "9:00",
-   "title": "The Last Emperor: How Fedor Ruled PRIDE and Never Fought in the UFC"
-  },
-  {
-   "ch": "puroresu",
-   "date": "2026-12-18",
-   "ep": 6,
-   "status": "audio",
-   "time": "17:00",
-   "title": "怪物はどこへ消えたのか。――外国人レスラーの黄金時代とその終焉"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-19",
+   "ch": "shinen",
+   "date": "2026-12-12",
    "ep": 4,
-   "status": "scheduled",
-   "time": "17:00",
-   "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？"
+   "status": "unlisted",
+   "time": "19:00",
+   "title": "田中角栄｜日本をつくり変え、権力に呑まれた男"
   },
   {
-   "ch": "puroresu",
-   "date": "2026-12-22",
-   "ep": 7,
-   "status": "script_done",
-   "time": "17:00",
-   "title": "なぜプロレスラーは、総合格闘技に挑んだのか。"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-23",
+   "ch": "shinen",
+   "date": null,
    "ep": 5,
    "status": "script_done",
-   "time": "17:00",
-   "title": "もし人類が100年後のニュースを受信できたら？"
-  },
-  {
-   "ch": "fareast",
-   "ep": 8,
-   "status": "script_writing",
-   "date": "2026-12-24",
-   "time": "09:00",
-   "title": "Why Don Frye and Takayama Refused to Back Down"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-26",
-   "ep": 6,
-   "status": "script_writing",
-   "time": "17:00",
-   "title": "現代の建設技術は、4500年前のピラミッドを超えられるのか？"
-  },
-  {
-   "ch": "puroresu",
-   "ep": 8,
-   "status": "audio",
-   "date": "2026-12-25",
-   "time": "17:00",
-   "title": "なぜプロレスラーは身体を大きくしなくなったのか――強さの象徴は、どう変わったのか"
-  },
-  {
-   "ch": "fareast",
-   "ep": 9,
-   "status": "unlisted",
-   "date": "2026-12-28",
-   "time": "09:00",
-   "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
-  },
-  {
-   "ch": "puroresu",
-   "ep": 9,
-   "status": "script_done",
-   "date": "2026-12-29",
-   "time": "17:00",
-   "title": "なぜ昔のプロレスは怖かったのか"
-  },
-  {
-   "ch": "moshimo",
-   "date": "2026-12-30",
-   "ep": 7,
-   "status": "script_done",
-   "time": "17:00",
-   "title": "本物のガンダムを作ったら、戦車より強いのか？"
-  },
-  {
-   "ch": "fareast",
-   "ep": 10,
-   "status": "script_writing",
-   "date": "2026-12-31",
-   "time": "09:00",
-   "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
-  },
-  {
-   "ch": "moshimo",
-   "date": null,
-   "ep": 9,
-   "status": "script_writing",
    "time": "",
-   "title": "初夢を自由に操ることは科学的に可能なのか？"
+   "title": "笹川良一｜政界の外で、巨大な力を築いた男"
   }
  ],
  "updated": "2026-12-10T19:02:00+09:00"
