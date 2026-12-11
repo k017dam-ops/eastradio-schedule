@@ -118,7 +118,7 @@ function detailHtmlForEpisode(e, stats) {
     '<div class="drow"><span>現在の制作工程</span><b>' + st.label + "</b></div>" +
     '<div class="drow"><span>予約公開状況</span><b>' + reservationText(e) + "</b></div>" +
     '<div class="drow"><span>一般公開確認状況</span><b>' + publishedText(e) + "</b></div>" +
-    (typeof views === "number" ? '<div class="drow"><span>再生数</span><b>' + views.toLocaleString("ja-JP") + "回</b></div>" : "") +
+    (Number.isSafeInteger(views) && views >= 0 ? '<div class="drow"><span>再生数</span><b>' + views.toLocaleString("ja-JP") + "回</b></div>" : "") +
     "</div>";
 }
 function showDetail(html) {
@@ -220,7 +220,7 @@ function renderPublishList(items, stats) {
       '<span class="pubtop"><span class="pubdate">' + esc(fmtDate(e.date) || e.date) + " " + esc(e.time || "19:00") + "</span>" + statusChipHtml(st) + "</span>" +
       '<span class="pubchan" style="color:' + (c.fg || "#111827") + '">' + esc(c.label || e.ch) + " 第" + esc(e.ep) + "話</span>" +
       (e.title ? '<span class="eptitle">' + esc(e.title) + "</span>" : "") +
-      (typeof views === "number" ? '<span class="epviews">▶ ' + views.toLocaleString("ja-JP") + "回</span>" : "") +
+      (Number.isSafeInteger(views) && views >= 0 ? '<span class="epviews">▶ ' + views.toLocaleString("ja-JP") + "回</span>" : "") +
       "</button>";
   }).join("");
   box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => showEpisodeDetail(b.getAttribute("data-ch"), b.getAttribute("data-ep"))));
@@ -265,8 +265,14 @@ function showTab(id) {
 function renderBoard(data, notice, stats) {
   boardDataCache = data; boardStatsCache = stats;
   const nbox = document.getElementById("boardNotice");
-  nbox.textContent = notice || "";
-  nbox.style.display = notice ? "" : "none";
+  const stamp = stats && stats.updated ? new Date(stats.updated) : null;
+  const validStamp = stamp && Number.isFinite(stamp.getTime()) && stamp.getTime() <= Date.now();
+  const statsNotice = validStamp
+    ? "再生数：最終確認 " + stamp.toLocaleString("ja-JP", {timeZone:"Asia/Tokyo", hour12:false}) + "（保存値・リアルタイムではありません）"
+    : "再生数：取得日時未確認";
+  const combinedNotice = [notice, statsNotice].filter(Boolean).join(" / ");
+  nbox.textContent = combinedNotice;
+  nbox.style.display = "";
   const box = document.getElementById("episodeList");
   const upd = document.getElementById("boardUpdated");
   const items = (data && Array.isArray(data.episodes)) ? data.episodes : [];
@@ -304,7 +310,7 @@ function renderBoard(data, notice, stats) {
         (d ? '<span class="epdate">' + d + (e.time ? " " + esc(e.time) : "") + "</span>" : '<span class="epdate none">未定</span>') +
         "</div>" +
         (e.title ? '<div class="eptitle">' + esc(e.title) + "</div>" : "") +
-        (typeof views === "number" ? '<div class="epviews">▶ ' + views.toLocaleString("ja-JP") + "回</div>" : "") +
+        (Number.isSafeInteger(views) && views >= 0 ? '<div class="epviews">▶ ' + views.toLocaleString("ja-JP") + "回</div>" : "") +
         "</div>";
     }).join("");
   }
@@ -316,7 +322,7 @@ async function loadBoard() {
   let stats = null;
   try {
     const sres = await fetch("stats.json?t=" + Date.now(), { cache: "no-store" });
-    if (sres.ok) stats = await sres.json();
+    if (sres.ok) { const candidate = await sres.json(); if (candidate && candidate.views && typeof candidate.views === "object") stats = candidate; }
   } catch (e) { /* 再生数が取れなくてもボードは出す */ }
   try {
     const res = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
@@ -330,7 +336,7 @@ async function loadBoard() {
     try { saved = JSON.parse(localStorage.getItem(STATUS_CACHE_LS) || "null"); } catch (e) {}
     if (saved && saved.data && Array.isArray(saved.data.episodes)) {
       const when = saved.fetchedAt ? saved.fetchedAt.replace("T", " ").slice(0, 16) : "日時不明";
-      renderBoard(saved.data, "前回取得分を表示中（取得日時：" + when + "）", saved.stats || stats);
+      renderBoard(saved.data, "前回取得分を表示中（取得日時：" + when + "）", stats || saved.stats);
     } else {
       renderBoard(null, "", stats);
       document.getElementById("episodeList").innerHTML = '<p class="muted">状態を取得できませんでした。通信できる場所で開き直してください。</p>';
