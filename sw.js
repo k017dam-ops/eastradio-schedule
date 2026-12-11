@@ -2,7 +2,7 @@
 // 状態データ（status.json）はアプリが開くたびにネットから取り直す。
 // 方針はネット優先：新しい版が置かれたら必ず届くようにし、
 // 取れた応答でキャッシュも更新する。オフラインのときだけキャッシュを返す。
-const CACHE = "eastradio-schedule-v33";
+const CACHE = "eastradio-schedule-v34";
 const ASSETS = ["./index.html", "./app.js", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
