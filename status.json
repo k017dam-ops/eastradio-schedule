@@ -371,7 +371,7 @@
   {
    "ch": "fareast",
    "ep": 12,
-   "status": "audio",
+   "status": "unlisted",
    "date": "2027-01-07",
    "time": "09:00",
    "title": "The Yakuza and Japanese MMA: The Dark Side of the Golden Era"
@@ -385,5 +385,5 @@
    "title": "もし死んだ人間の記憶を取り出せたら、未解決事件はなくなるのか？"
   }
  ],
- "updated": "2026-12-13T06:25:00+09:00"
+ "updated": "2026-12-13T06:30:00+09:00"
 }
