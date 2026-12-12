@@ -355,7 +355,7 @@
   {
    "ch": "fareast",
    "ep": 11,
-   "status": "audio",
+   "status": "unlisted",
    "date": "2027-01-04",
    "time": "09:00",
    "title": "RINGS: The Japanese Promotion That Discovered MMA Legends"
@@ -385,5 +385,5 @@
    "title": "もし死んだ人間の記憶を取り出せたら、未解決事件はなくなるのか？"
   }
  ],
- "updated": "2026-12-13T06:15:31+09:00"
+ "updated": "2026-12-13T06:25:00+09:00"
 }
