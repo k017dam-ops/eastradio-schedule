@@ -26,13 +26,13 @@ function statusChipHtml(st) {
 }
 const CHANNELS = {
   east:    { label: "イーストラジオ045",   bg: "#dbeafe", fg: "#1e40af", bar: "#3b82f6", color: "#3b82f6", tint: "rgba(59,130,246,.18)", sub: "日本語 ・ 火曜／金曜 19:00" },
-  fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 9:00（〜2026年）／2027年からは再生状況で継続を判断" },
+  fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 9:00" },
   shinen:  { label: "時代の暗渠",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
   cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" },
   puroresu:{ label: "プロレス浪漫飛行",   bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレス ・ 火曜／金曜 17:00（〜2026年）／月曜／水曜／金曜 17:00（2027年〜）" },
   shikaku: { label: "真実の死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" },
   moshimo: { label: "空想科学特区",       bg: "#e0e7ff", fg: "#312e81", bar: "#4338ca", color: "#4338ca", tint: "rgba(67,56,202,.16)", sub: "日本語 ・ 水曜／土曜 17:00（〜2026年）／火曜／木曜／土曜 17:00（2027年〜）" },
-  rin:     { label: "リン -Rin Official-", bg: "#fae8ff", fg: "#701a75", bar: "#c026d3", color: "#c026d3", tint: "rgba(192,38,211,.16)", sub: "音楽 ・ 不定期公開" }
+  rin:     { label: "リン -Rin Official-", bg: "#fae8ff", fg: "#701a75", bar: "#c026d3", color: "#c026d3", tint: "rgba(192,38,211,.16)", sub: "音楽 ・ 不定期公開 ／ 作業用BGM（約120分）も制作予定" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu", "shikaku", "moshimo", "rin"];
 /* 廃止済みチャンネル（2026-12-05 レイナ決定で shinen・shikaku も廃止）：主一覧と公開予定一覧に出さない。データ自体は残し、カレンダーには残る */
@@ -59,12 +59,12 @@ function fmtUpdated(iso) {
 /* ----- 月間公開カレンダー（2026-12-02 友依頼） -----
    正本は status.json のみ。カレンダー専用データは作らない。
    基本公開曜日：〜2026年は 月=fareast／火=puroresu／木=fareast／金=puroresu。
-   2027年からは（2026-12-11 友決定）月=puroresu／火=moshimo／水=puroresu／木=moshimo／金=puroresu／土=moshimo。
-   Far East RADIO 045 は2027年からは定期枠なし（再生状況で継続を判断）、リンは不定期のため未登録判定の対象外。
+   2027年からは（2026-12-12 レイナ決定）月=fareast+puroresu／火=moshimo／水=puroresu／木=fareast+moshimo／金=puroresu／土=moshimo／日=なし。週間8本。
+   Far East RADIO 045 は2027年も月曜／木曜 9:00で継続（継続期間は未確定）、リンは不定期のため未登録判定の対象外。
    未登録の判定範囲：データ開始日(2026-11-24)から「今日+7日」まで。
    それより先の未来は未定が通常のため空白にする（警告も出さない）。 */
 const EXPECTED_BY_DOW = { 0: [], 1: ["fareast"], 2: ["puroresu"], 3: [], 4: ["fareast"], 5: ["puroresu"], 6: [] };
-const EXPECTED_BY_DOW_2027 = { 0: [], 1: ["puroresu"], 2: ["moshimo"], 3: ["puroresu"], 4: ["moshimo"], 5: ["puroresu"], 6: ["moshimo"] };
+const EXPECTED_BY_DOW_2027 = { 0: [], 1: ["fareast", "puroresu"], 2: ["moshimo"], 3: ["puroresu"], 4: ["fareast", "moshimo"], 5: ["puroresu"], 6: ["moshimo"] };
 const SCHEDULE_2027_START = "2027-01-01";
 const MISSING_START = "2026-11-24";
 /* 対象外の枠：2026-12-01 east は第3話を 12/2 19:00 へ予約し直し済みのため未登録にしない（2026-12-02 レイナ指示「新しい予約したんだからいい」） */
