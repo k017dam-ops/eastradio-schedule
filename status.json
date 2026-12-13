@@ -275,7 +275,7 @@
   {
    "ch": "fareast",
    "ep": 9,
-   "status": "unlisted",
+   "status": "scheduled",
    "date": "2026-12-28",
    "time": "09:00",
    "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
@@ -299,7 +299,7 @@
   {
    "ch": "fareast",
    "ep": 10,
-   "status": "unlisted",
+   "status": "scheduled",
    "date": "2026-12-31",
    "time": "09:00",
    "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
@@ -363,7 +363,7 @@
   {
    "ch": "fareast",
    "ep": 11,
-   "status": "unlisted",
+   "status": "scheduled",
    "date": "2027-01-04",
    "time": "09:00",
    "title": "RINGS: The Japanese Promotion That Discovered MMA Legends"
@@ -379,7 +379,7 @@
   {
    "ch": "fareast",
    "ep": 12,
-   "status": "unlisted",
+   "status": "scheduled",
    "date": "2027-01-07",
    "time": "09:00",
    "title": "The Yakuza and Japanese MMA: The Dark Side of the Golden Era"
@@ -395,7 +395,7 @@
   {
    "ch": "fareast",
    "ep": 13,
-   "status": "unlisted",
+   "status": "scheduled",
    "date": "2027-01-11",
    "time": "09:00",
    "title": "Shooto and the UFC: How Japan Helped Shape Modern MMA"
@@ -417,5 +417,5 @@
    "title": "なぜ武藤敬司は、誰と闘っても武藤敬司だったのか。"
   }
  ],
- "updated": "2026-12-13T12:18:56+09:00"
+ "updated": "2026-12-13T12:45:00+09:00"
 }
