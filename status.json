@@ -447,7 +447,15 @@
       "status": "script_done",
       "date": "2027-01-15",
       "time": "17:00"
+    },
+    {
+      "ch": "fareast",
+      "ep": 15,
+      "status": "audio",
+      "date": "2027-01-18",
+      "time": "09:00",
+      "title": "Kai Asakura: From Street Fighting to the UFC"
     }
   ],
-  "updated": "2026-12-14T18:20:00+09:00"
+  "updated": "2026-12-14T18:40:00+09:00"
 }
