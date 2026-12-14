@@ -180,7 +180,7 @@
    "ch": "rin",
    "date": "2026-12-14",
    "ep": 2,
-   "status": "scheduled",
+   "status": "published",
    "time": "19:00",
    "title": "恋愛バグ 宣伝用Shorts"
   },
@@ -467,11 +467,11 @@
   {
    "ch": "moshimo",
    "ep": 15,
-   "date": "2027-01-19",
-   "time": "17:00",
+   "date": null,
+   "time": "",
    "status": "script_done",
    "title": "現代の自衛隊が戦国時代にタイムスリップしたら、天下統一できるのか？"
   }
  ],
- "updated": "2026-12-14T19:18:00+09:00"
+ "updated": "2026-12-14T19:22:00+09:00"
 }
