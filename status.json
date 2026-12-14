@@ -172,7 +172,7 @@
    "ch": "fareast",
    "date": "2026-12-14",
    "ep": 5,
-   "status": "scheduled",
+   "status": "published",
    "time": "09:00",
    "title": "Kid Yamamoto: The Fighter Who Defied Size"
   },
@@ -251,7 +251,7 @@
   {
    "ch": "fareast",
    "ep": 8,
-   "status": "script_done",
+   "status": "video",
    "date": "2026-12-24",
    "time": "09:00",
    "title": "Why Don Frye and Takayama Refused to Back Down"
@@ -268,7 +268,7 @@
    "ch": "moshimo",
    "date": "2026-12-26",
    "ep": 6,
-   "status": "video",
+   "status": "assembled",
    "time": "17:00",
    "title": "現代の建設技術は、4500年前のピラミッドを超えられるのか？"
   },
@@ -441,5 +441,5 @@
    "title": "もし人間の寿命が300年になったら、結婚制度は崩壊するのか？"
   }
  ],
- "updated": "2026-12-14T16:43:00+09:00"
+ "updated": "2026-12-14T16:44:00+09:00"
 }
