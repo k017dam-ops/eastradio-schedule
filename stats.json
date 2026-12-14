@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:59:00+09:00",
+ "updated": "2026-12-15T04:17:00+09:00",
  "views": {
   "east:1": 41,
   "east:2": 7,
@@ -8,16 +8,16 @@
   "fareast:2": 27,
   "fareast:3": 9,
   "fareast:4": 11,
-  "fareast:5": 0,
+  "fareast:5": 3,
   "fareast:6": 0,
   "fareast:7": 0,
-  "moshimo:1": 811,
-  "moshimo:2": 4,
-  "puroresu:1": 1433,
-  "puroresu:2": 1823,
+  "moshimo:1": 812,
+  "moshimo:2": 5,
+  "puroresu:1": 1434,
+  "puroresu:2": 1835,
   "puroresu:3": 341,
-  "puroresu:4": 958,
-  "rin:2": 94,
+  "puroresu:4": 1234,
+  "rin:2": 100,
   "shinen:1": 2
  }
 }
