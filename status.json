@@ -427,7 +427,7 @@
     {
       "ch": "fareast",
       "ep": 14,
-      "status": "scheduled",
+      "status": "video",
       "date": "2027-01-14",
       "time": "09:00",
       "title": "Kyoji Horiguchi: The Champion Who Returned to the UFC"
@@ -449,5 +449,5 @@
       "time": "17:00"
     }
   ],
-  "updated": "2026-12-14T16:44:00+09:00"
+  "updated": "2026-12-14T18:20:00+09:00"
 }
