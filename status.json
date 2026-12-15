@@ -1,6 +1,94 @@
 {
   "episodes": [
     {
+      "ch": "moshimo",
+      "date": "2026-12-12",
+      "ep": 2,
+      "status": "published",
+      "time": "19:00",
+      "title": "恐竜の絶滅がなかったら、2026年の地球はどうなっていたのか？ 予告Shorts"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-13",
+      "ep": 1,
+      "status": "published",
+      "time": "19:00",
+      "title": "格闘技の果てに、範馬勇次郎はいるのか。 Shorts"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-13",
+      "ep": 2,
+      "status": "published",
+      "time": "19:00",
+      "title": "恐竜の絶滅がなかったら、2026年の地球はどうなっていたのか？ 誘導Shorts"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-14",
+      "ep": 2,
+      "status": "published",
+      "time": "",
+      "title": "Japan Had MMA Before the UFC: The Birth of Pancrase Shorts"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-14",
+      "ep": 3,
+      "status": "published",
+      "time": "",
+      "title": "How Tiger Mask Helped Pioneer MMA: The Birth of Shooto Shorts"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-15",
+      "ep": 3,
+      "status": "published",
+      "time": "19:00",
+      "title": "ドラえもんが実在したら、日本経済は崩壊するのか？ 予告Shorts"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-15",
+      "ep": 1,
+      "status": "published",
+      "time": "",
+      "title": "Kazushi Sakuraba: The Gracie Hunter Shorts"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-15",
+      "ep": 5,
+      "status": "published",
+      "time": "",
+      "title": "Kid Yamamoto: The Fighter Who Defied Size Shorts"
+    },
+    {
+      "ch": "fareast",
+      "date": "2026-12-16",
+      "ep": 4,
+      "status": "assembled",
+      "time": "",
+      "title": "The Night PRIDE Was Born: Takada vs. Rickson Gracie Shorts"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-17",
+      "ep": 3,
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "ドラえもんが実在したら、日本経済は崩壊するのか？ 誘導Shorts"
+    },
+    {
+      "ch": "moshimo",
+      "date": "2026-12-18",
+      "ep": 4,
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？ 予告Shorts"
+    },
+    {
       "ch": "shinen",
       "date": null,
       "ep": 5,
@@ -545,5 +633,5 @@
       "time": "17:00"
     }
   ],
-  "updated": "2026-12-15T20:10:00+09:00"
+  "updated": "2026-12-15T20:15:00+09:00"
 }
