@@ -631,7 +631,15 @@
       "status": "script_done",
       "date": "2027-01-27",
       "time": "17:00"
+    },
+    {
+      "ch": "fareast",
+      "ep": 18,
+      "status": "script_done",
+      "date": "2027-01-28",
+      "time": "09:00",
+      "title": "Rinya Nakamura: From Wrestling World Champion to UFC Fighter"
     }
   ],
-  "updated": "2026-12-15T20:18:00+09:00"
+  "updated": "2026-12-15T20:24:00+09:00"
 }
