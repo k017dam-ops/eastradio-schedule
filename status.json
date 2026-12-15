@@ -250,17 +250,17 @@
     },
     {
       "ch": "fareast",
-      "ep": 8,
-      "status": "video",
       "date": "2026-12-24",
+      "ep": 8,
+      "status": "scheduled",
       "time": "09:00",
       "title": "Why Don Frye and Takayama Refused to Back Down"
     },
     {
       "ch": "puroresu",
+      "date": "2026-12-25",
       "ep": 8,
       "status": "assembled",
-      "date": "2026-12-25",
       "time": "17:00",
       "title": "なぜプロレスラーは身体を大きくしなくなったのか――強さの象徴は、どう変わったのか"
     },
@@ -274,17 +274,17 @@
     },
     {
       "ch": "fareast",
+      "date": "2026-12-28",
       "ep": 9,
       "status": "scheduled",
-      "date": "2026-12-28",
       "time": "09:00",
       "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
     },
     {
       "ch": "puroresu",
+      "date": "2026-12-29",
       "ep": 9,
       "status": "script_done",
-      "date": "2026-12-29",
       "time": "17:00",
       "title": "なぜ昔のプロレスは怖かったのか"
     },
@@ -298,17 +298,17 @@
     },
     {
       "ch": "fareast",
+      "date": "2026-12-31",
       "ep": 10,
       "status": "scheduled",
-      "date": "2026-12-31",
       "time": "09:00",
       "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
     },
     {
       "ch": "puroresu",
+      "date": "2027-01-01",
       "ep": 10,
       "status": "audio",
-      "date": "2027-01-01",
       "time": "17:00",
       "title": "お正月といえば、これだった。――全日本プロレス 新春バトルロイヤル"
     },
@@ -362,156 +362,156 @@
     },
     {
       "ch": "fareast",
+      "date": "2027-01-04",
       "ep": 11,
       "status": "scheduled",
-      "date": "2027-01-04",
       "time": "09:00",
       "title": "RINGS: The Japanese Promotion That Discovered MMA Legends"
     },
     {
       "ch": "moshimo",
-      "ep": 10,
       "date": "2027-01-07",
-      "time": "17:00",
+      "ep": 10,
       "status": "audio",
+      "time": "17:00",
       "title": "人類が滅亡した後、最後まで動き続ける機械は何なのか？"
     },
     {
       "ch": "fareast",
+      "date": "2027-01-07",
       "ep": 12,
       "status": "scheduled",
-      "date": "2027-01-07",
       "time": "09:00",
       "title": "The Yakuza and Japanese MMA: The Dark Side of the Golden Era"
     },
     {
       "ch": "moshimo",
-      "ep": 11,
       "date": "2027-01-09",
-      "time": "17:00",
+      "ep": 11,
       "status": "script_writing",
+      "time": "17:00",
       "title": "もし死んだ人間の記憶を取り出せたら、未解決事件はなくなるのか？"
     },
     {
       "ch": "fareast",
+      "date": "2027-01-11",
       "ep": 13,
       "status": "scheduled",
-      "date": "2027-01-11",
       "time": "09:00",
       "title": "Shooto and the UFC: How Japan Helped Shape Modern MMA"
     },
     {
       "ch": "moshimo",
-      "ep": 12,
       "date": "2027-01-12",
-      "time": "17:00",
+      "ep": 12,
       "status": "script_writing",
+      "time": "17:00",
       "title": "進撃の巨人のような巨大生物は、現実に存在できるのか？"
     },
     {
       "ch": "puroresu",
+      "date": "2027-01-13",
       "ep": 15,
       "status": "audio",
-      "date": "2027-01-13",
       "time": "17:00",
       "title": "なぜ武藤敬司は、誰と闘っても武藤敬司だったのか。"
     },
     {
       "ch": "moshimo",
-      "ep": 13,
       "date": "2027-01-14",
-      "time": "17:00",
+      "ep": 13,
       "status": "script_done",
+      "time": "17:00",
       "title": "もし日本が鎖国を続けていたら、2026年はどうなっていたのか？"
     },
     {
       "ch": "fareast",
-      "ep": 14,
-      "status": "video",
       "date": "2027-01-14",
+      "ep": 14,
+      "status": "scheduled",
       "time": "09:00",
       "title": "Kyoji Horiguchi: The Champion Who Returned to the UFC"
     },
     {
       "ch": "moshimo",
-      "ep": 14,
       "date": "2027-01-16",
-      "time": "17:00",
+      "ep": 14,
       "status": "audio",
+      "time": "17:00",
       "title": "もし人間の寿命が300年になったら、結婚制度は崩壊するのか？"
     },
     {
       "ch": "puroresu",
-      "ep": 16,
-      "title": "史上最強のラリアットは誰なのか。――同じ技、異なる哲学",
-      "status": "audio",
       "date": "2027-01-15",
-      "time": "17:00"
+      "ep": 16,
+      "status": "audio",
+      "time": "17:00",
+      "title": "史上最強のラリアットは誰なのか。――同じ技、異なる哲学"
     },
     {
       "ch": "fareast",
-      "ep": 15,
-      "status": "audio",
       "date": "2027-01-18",
+      "ep": 15,
+      "status": "scheduled",
       "time": "09:00",
       "title": "Kai Asakura: From Street Fighting to the UFC"
     },
     {
       "ch": "puroresu",
-      "ep": 17,
-      "title": "なぜプロレスラーは悪役になると輝くのか。――僕らがヒールを愛する理由",
-      "status": "audio",
       "date": "2027-01-18",
-      "time": "17:00"
+      "ep": 17,
+      "status": "audio",
+      "time": "17:00",
+      "title": "なぜプロレスラーは悪役になると輝くのか。――僕らがヒールを愛する理由"
     },
     {
       "ch": "moshimo",
-      "ep": 15,
       "date": "2027-01-19",
-      "time": "17:00",
+      "ep": 15,
       "status": "script_done",
+      "time": "17:00",
       "title": "現代の自衛隊が戦国時代にタイムスリップしたら、天下統一できるのか？"
     },
     {
       "ch": "puroresu",
-      "ep": 18,
-      "title": "なぜプロレスラーは負けても輝けるのか。――敗北が生み出す価値",
-      "status": "audio",
       "date": "2027-01-20",
-      "time": "17:00"
+      "ep": 18,
+      "status": "audio",
+      "time": "17:00",
+      "title": "なぜプロレスラーは負けても輝けるのか。――敗北が生み出す価値"
     },
     {
       "ch": "fareast",
+      "date": "2027-01-21",
       "ep": 16,
       "status": "script_done",
-      "date": "2027-01-21",
       "time": "09:00",
       "title": "Tatsuro Taira: Japan's Next UFC Champion?"
     },
     {
       "ch": "moshimo",
-      "ep": 16,
       "date": "2027-01-21",
-      "time": "17:00",
+      "ep": 16,
       "status": "script_done",
+      "time": "17:00",
       "title": "もし人類が幽霊の存在を科学的に証明したら、世界はどう変わるのか？"
     },
     {
       "ch": "puroresu",
-      "ep": 19,
-      "title": "藤原喜明のプロレスには、なぜ説得力があるのか。",
-      "status": "script_done",
       "date": "2027-01-22",
-      "time": "17:00"
+      "ep": 19,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "藤原喜明のプロレスには、なぜ説得力があるのか。"
     },
-  {
-   "ch": "moshimo",
-   "ep": 17,
-   "date": "2027-01-23",
-   "time": "17:00",
-   "status": "script_done",
-   "title": "ジョジョの奇妙な冒険のスタンド能力を科学で説明できるのか？"
-  }
+    {
+      "ch": "moshimo",
+      "date": "2027-01-23",
+      "ep": 17,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "ジョジョの奇妙な冒険のスタンド能力を科学で説明できるのか？"
+    }
   ],
-  "updated": "2026-12-15T19:02:00+09:00"
+  "updated": "2026-12-15T19:04:00+09:00"
 }
