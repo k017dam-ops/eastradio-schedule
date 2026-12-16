@@ -297,14 +297,6 @@
       "title": "Why Japan Watches Fights on New Year's Eve"
     },
     {
-      "ch": "rin",
-      "date": "2026-12-17",
-      "ep": 3,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "脳内ジャック 予告編Shorts"
-    },
-    {
       "ch": "puroresu",
       "date": "2026-12-18",
       "ep": 6,
@@ -318,7 +310,7 @@
       "ep": 3,
       "status": "scheduled",
       "time": "19:00",
-      "title": "RIN（リン）– 脳内ジャック"
+      "title": "脳内ジャック 予告編Shorts"
     },
     {
       "ch": "moshimo",
@@ -334,7 +326,7 @@
       "ep": 3,
       "status": "scheduled",
       "time": "19:00",
-      "title": "脳内ジャック 宣伝用Shorts"
+      "title": "RIN（リン）– 脳内ジャック"
     },
     {
       "ch": "moshimo",
@@ -343,6 +335,14 @@
       "status": "scheduled",
       "time": "19:00",
       "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？ 誘導Shorts"
+    },
+    {
+      "ch": "rin",
+      "date": "2026-12-20",
+      "ep": 3,
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "脳内ジャック 宣伝用Shorts"
     },
     {
       "ch": "fareast",
@@ -697,5 +697,5 @@
       "title": "サザエさんの家族は、現代の収入で生活できるのか？"
     }
   ],
-  "updated": "2026-12-16T18:35:36+09:00"
+  "updated": "2026-12-16T18:41:48+09:00"
 }
