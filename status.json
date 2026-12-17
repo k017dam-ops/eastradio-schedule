@@ -76,7 +76,7 @@
       "ch": "moshimo",
       "date": "2026-12-17",
       "ep": 3,
-      "status": "scheduled",
+      "status": "published",
       "time": "19:00",
       "title": "ドラえもんが実在したら、日本経済は崩壊するのか？ 誘導Shorts"
     },
@@ -634,59 +634,59 @@
     },
     {
       "ch": "fareast",
+      "date": "2027-01-25",
       "ep": 17,
       "status": "script_writing",
-      "date": "2027-01-25",
       "time": "09:00",
       "title": "Rei Tsuruya"
     },
     {
       "ch": "puroresu",
-      "ep": 20,
-      "title": "前田日明は、何と闘っていたのか。",
-      "status": "script_done",
       "date": "2027-01-25",
-      "time": "17:00"
+      "ep": 20,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "前田日明は、何と闘っていたのか。"
     },
     {
       "ch": "moshimo",
-      "ep": 18,
       "date": "2027-01-26",
-      "time": "17:00",
+      "ep": 18,
       "status": "audio",
+      "time": "17:00",
       "title": "もし人類が動物と会話できるようになったら、肉を食べられなくなるのか？"
     },
     {
       "ch": "puroresu",
-      "ep": 21,
-      "title": "リック・フレアーは、何を売っていたのか。",
-      "status": "script_done",
       "date": "2027-01-27",
-      "time": "17:00"
+      "ep": 21,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "リック・フレアーは、何を売っていたのか。"
     },
     {
       "ch": "fareast",
+      "date": "2027-01-28",
       "ep": 18,
       "status": "script_done",
-      "date": "2027-01-28",
       "time": "09:00",
       "title": "Rinya Nakamura: From Wrestling World Champion to UFC Fighter"
     },
     {
       "ch": "moshimo",
-      "ep": 19,
       "date": "2027-01-28",
-      "time": "17:00",
+      "ep": 19,
       "status": "audio",
+      "time": "17:00",
       "title": "もし人間が自分の人生をセーブできるようになったら？"
     },
     {
       "ch": "puroresu",
-      "ep": 22,
-      "title": "ダイナマイト・キッドは、時代を先取りしすぎたのか。",
-      "status": "script_done",
       "date": "2027-01-29",
-      "time": "17:00"
+      "ep": 22,
+      "status": "script_done",
+      "time": "17:00",
+      "title": "ダイナマイト・キッドは、時代を先取りしすぎたのか。"
     },
     {
       "ch": "moshimo",
