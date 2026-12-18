@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-18T20:10:00+09:00",
- "views": {
-  "east:1": 41,
-  "east:2": 7,
-  "east:7": 1,
-  "fareast:1": 98,
-  "fareast:2": 32,
-  "fareast:3": 14,
-  "fareast:4": 12,
-  "fareast:5": 5,
-  "fareast:6": 10,
-  "fareast:7": 0,
-  "moshimo:1": 813,
-  "moshimo:2": 8,
-  "moshimo:3": 23,
-  "puroresu:1": 1439,
-  "puroresu:2": 2106,
-  "puroresu:3": 348,
-  "puroresu:4": 1392,
-  "puroresu:5": 653,
-  "rin:2": 103,
-  "shinen:1": 2
- }
+  "updated": "2026-12-18T20:26:00+09:00",
+  "views": {
+    "east:1": 41,
+    "east:2": 7,
+    "east:7": 1,
+    "fareast:1": 98,
+    "fareast:2": 32,
+    "fareast:3": 14,
+    "fareast:4": 12,
+    "fareast:5": 5,
+    "fareast:6": 10,
+    "fareast:7": 0,
+    "moshimo:1": 813,
+    "moshimo:2": 8,
+    "moshimo:3": 23,
+    "puroresu:1": 1439,
+    "puroresu:2": 2106,
+    "puroresu:3": 348,
+    "puroresu:4": 1392,
+    "puroresu:5": 654,
+    "rin:2": 103,
+    "shinen:1": 2
+  }
 }
