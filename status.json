@@ -436,7 +436,7 @@
       "ch": "fareast",
       "date": "2026-12-31",
       "ep": 10,
-      "status": "assembled",
+      "status": "script_done",
       "time": "09:00",
       "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
     },
@@ -729,5 +729,5 @@
       "title": "なぜプロレスラーは、総合格闘技に挑んだのか。――僕らが彼らに背負わせたもの Shorts"
     }
   ],
-  "updated": "2026-12-20T20:13:00+09:00"
+  "updated": "2026-12-20T20:42:00+09:00"
 }
