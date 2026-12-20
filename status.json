@@ -370,7 +370,7 @@
     },
     {
       "ch": "moshimo",
-      "date": null,
+      "date": "2027-01-02",
       "ep": 5,
       "status": "script_done",
       "time": "17:00",
@@ -378,7 +378,7 @@
     },
     {
       "ch": "fareast",
-      "date": null,
+      "date": "2027-01-04",
       "ep": 8,
       "status": "assembled",
       "time": "09:00",
@@ -386,7 +386,7 @@
     },
     {
       "ch": "puroresu",
-      "date": null,
+      "date": "2027-01-04",
       "ep": 8,
       "status": "assembled",
       "time": "17:00",
@@ -402,7 +402,7 @@
     },
     {
       "ch": "fareast",
-      "date": null,
+      "date": "2027-01-07",
       "ep": 9,
       "status": "assembled",
       "time": "09:00",
@@ -410,7 +410,7 @@
     },
     {
       "ch": "puroresu",
-      "date": null,
+      "date": "2027-01-06",
       "ep": 9,
       "status": "script_done",
       "time": "17:00",
@@ -450,7 +450,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-02",
+      "date": "2027-01-05",
       "ep": 8,
       "status": "script_done",
       "time": "17:00",
@@ -458,7 +458,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-04",
+      "date": "2027-01-08",
       "ep": 11,
       "status": "assembled",
       "time": "17:00",
@@ -466,7 +466,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-06",
+      "date": "2027-01-11",
       "ep": 12,
       "status": "script_done",
       "time": "17:00",
@@ -474,7 +474,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-08",
+      "date": "2027-01-13",
       "ep": 13,
       "status": "script_writing",
       "time": "17:00",
@@ -482,7 +482,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-11",
+      "date": "2027-01-15",
       "ep": 14,
       "status": "assembled",
       "time": "17:00",
@@ -490,7 +490,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-05",
+      "date": "2027-01-07",
       "ep": 9,
       "status": "assembled",
       "time": "17:00",
@@ -498,7 +498,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-04",
+      "date": "2027-01-11",
       "ep": 11,
       "status": "assembled",
       "time": "09:00",
@@ -506,7 +506,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-07",
+      "date": "2027-01-09",
       "ep": 10,
       "status": "audio",
       "time": "17:00",
@@ -514,7 +514,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-07",
+      "date": "2027-01-14",
       "ep": 12,
       "status": "assembled",
       "time": "09:00",
@@ -522,7 +522,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-09",
+      "date": "2027-01-12",
       "ep": 11,
       "status": "script_writing",
       "time": "17:00",
@@ -530,7 +530,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-11",
+      "date": "2027-01-18",
       "ep": 13,
       "status": "assembled",
       "time": "09:00",
@@ -538,7 +538,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-12",
+      "date": "2027-01-14",
       "ep": 12,
       "status": "script_writing",
       "time": "17:00",
@@ -546,7 +546,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-13",
+      "date": "2027-01-18",
       "ep": 15,
       "status": "audio",
       "time": "17:00",
@@ -554,7 +554,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-14",
+      "date": "2027-01-16",
       "ep": 13,
       "status": "script_done",
       "time": "17:00",
@@ -562,7 +562,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-14",
+      "date": "2027-01-21",
       "ep": 14,
       "status": "assembled",
       "time": "09:00",
@@ -570,7 +570,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-16",
+      "date": "2027-01-19",
       "ep": 14,
       "status": "audio",
       "time": "17:00",
@@ -578,7 +578,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-15",
+      "date": "2027-01-20",
       "ep": 16,
       "status": "audio",
       "time": "17:00",
@@ -586,7 +586,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-18",
+      "date": "2027-01-25",
       "ep": 15,
       "status": "assembled",
       "time": "09:00",
@@ -594,7 +594,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-18",
+      "date": "2027-01-22",
       "ep": 17,
       "status": "audio",
       "time": "17:00",
@@ -602,7 +602,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-19",
+      "date": "2027-01-21",
       "ep": 15,
       "status": "audio",
       "time": "17:00",
@@ -610,7 +610,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-20",
+      "date": "2027-01-25",
       "ep": 18,
       "status": "audio",
       "time": "17:00",
@@ -618,7 +618,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-21",
+      "date": "2027-01-28",
       "ep": 16,
       "status": "script_done",
       "time": "09:00",
@@ -626,7 +626,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-21",
+      "date": "2027-01-23",
       "ep": 16,
       "status": "audio",
       "time": "17:00",
@@ -634,7 +634,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-22",
+      "date": "2027-01-27",
       "ep": 19,
       "status": "audio",
       "time": "17:00",
@@ -642,7 +642,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-23",
+      "date": "2027-01-26",
       "ep": 17,
       "status": "audio",
       "time": "17:00",
@@ -650,7 +650,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-25",
+      "date": "2027-02-01",
       "ep": 17,
       "status": "script_writing",
       "time": "09:00",
@@ -658,7 +658,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-25",
+      "date": "2027-01-29",
       "ep": 20,
       "status": "script_done",
       "time": "17:00",
@@ -666,7 +666,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-26",
+      "date": "2027-01-28",
       "ep": 18,
       "status": "audio",
       "time": "17:00",
@@ -674,7 +674,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-27",
+      "date": "2027-02-01",
       "ep": 21,
       "status": "script_done",
       "time": "17:00",
@@ -682,7 +682,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2027-01-28",
+      "date": "2027-02-04",
       "ep": 18,
       "status": "script_done",
       "time": "09:00",
@@ -690,7 +690,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-28",
+      "date": "2027-01-30",
       "ep": 19,
       "status": "audio",
       "time": "17:00",
@@ -698,7 +698,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2027-01-29",
+      "date": "2027-02-03",
       "ep": 22,
       "status": "script_done",
       "time": "17:00",
@@ -706,7 +706,7 @@
     },
     {
       "ch": "moshimo",
-      "date": "2027-01-30",
+      "date": "2027-02-02",
       "ep": 20,
       "status": "script_writing",
       "time": "17:00",
@@ -737,5 +737,5 @@
       "title": "Shinya Aoki: The Final Fight of Japan's Submission Master Shorts"
     }
   ],
-  "updated": "2026-12-20T20:51:00+09:00"
+  "updated": "2026-12-20T21:08:15+09:00"
 }
