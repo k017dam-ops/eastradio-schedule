@@ -330,7 +330,7 @@
     },
     {
       "ch": "moshimo",
-      "date": null,
+      "date": "2026-12-20",
       "ep": 4,
       "status": "assembled",
       "time": "19:00",
@@ -338,7 +338,7 @@
     },
     {
       "ch": "rin",
-      "date": null,
+      "date": "2026-12-20",
       "ep": 3,
       "status": "assembled",
       "time": "19:00",
@@ -370,7 +370,7 @@
     },
     {
       "ch": "fareast",
-      "date": null,
+      "date": "2026-12-24",
       "ep": 8,
       "status": "assembled",
       "time": "09:00",
@@ -697,5 +697,5 @@
       "title": "サザエさんの家族は、現代の収入で生活できるのか？"
     }
   ],
-  "updated": "2026-12-20T18:36:36+09:00"
+  "updated": "2026-12-20T18:44:57+09:00"
 }
