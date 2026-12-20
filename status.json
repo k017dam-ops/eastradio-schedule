@@ -370,7 +370,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2026-12-24",
+      "date": null,
       "ep": 8,
       "status": "assembled",
       "time": "09:00",
@@ -378,7 +378,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2026-12-25",
+      "date": null,
       "ep": 8,
       "status": "assembled",
       "time": "17:00",
@@ -394,7 +394,7 @@
     },
     {
       "ch": "fareast",
-      "date": "2026-12-28",
+      "date": null,
       "ep": 9,
       "status": "assembled",
       "time": "09:00",
@@ -402,7 +402,7 @@
     },
     {
       "ch": "puroresu",
-      "date": "2026-12-29",
+      "date": null,
       "ep": 9,
       "status": "script_done",
       "time": "17:00",
@@ -697,5 +697,5 @@
       "title": "サザエさんの家族は、現代の収入で生活できるのか？"
     }
   ],
-  "updated": "2026-12-20T18:44:57+09:00"
+  "updated": "2026-12-20T18:46:26+09:00"
 }
