@@ -332,7 +332,7 @@
       "ch": "moshimo",
       "date": "2026-12-20",
       "ep": 4,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "19:00",
       "title": "もし人類がテレパシーを使えたら、世界から嘘は消えるのか？ 誘導Shorts"
     },
@@ -340,7 +340,7 @@
       "ch": "rin",
       "date": "2026-12-20",
       "ep": 3,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "19:00",
       "title": "脳内ジャック 宣伝用Shorts"
     },
@@ -348,7 +348,7 @@
       "ch": "fareast",
       "date": "2026-12-21",
       "ep": 7,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "9:00",
       "title": "The Last Emperor: How Fedor Ruled PRIDE and Never Fought in the UFC"
     },
@@ -372,7 +372,7 @@
       "ch": "fareast",
       "date": "2026-12-24",
       "ep": 8,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "Why Don Frye and Takayama Refused to Back Down"
     },
@@ -396,7 +396,7 @@
       "ch": "fareast",
       "date": "2026-12-28",
       "ep": 9,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "Takanori Gomi: The Rise and Fall of the Fireball Kid"
     },
@@ -420,7 +420,7 @@
       "ch": "fareast",
       "date": "2026-12-31",
       "ep": 10,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "Shinya Aoki: The Final Fight of Japan's Submission Master"
     },
@@ -476,7 +476,7 @@
       "ch": "moshimo",
       "date": "2027-01-05",
       "ep": 9,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "17:00",
       "title": "ドラゴンボールの仙豆は、現代科学で作れるのか？"
     },
@@ -484,7 +484,7 @@
       "ch": "fareast",
       "date": "2027-01-04",
       "ep": 11,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "RINGS: The Japanese Promotion That Discovered MMA Legends"
     },
@@ -500,7 +500,7 @@
       "ch": "fareast",
       "date": "2027-01-07",
       "ep": 12,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "The Yakuza and Japanese MMA: The Dark Side of the Golden Era"
     },
@@ -516,7 +516,7 @@
       "ch": "fareast",
       "date": "2027-01-11",
       "ep": 13,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "Shooto and the UFC: How Japan Helped Shape Modern MMA"
     },
@@ -548,7 +548,7 @@
       "ch": "fareast",
       "date": "2027-01-14",
       "ep": 14,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "Kyoji Horiguchi: The Champion Who Returned to the UFC"
     },
@@ -572,7 +572,7 @@
       "ch": "fareast",
       "date": "2027-01-18",
       "ep": 15,
-      "status": "scheduled",
+      "status": "assembled",
       "time": "09:00",
       "title": "Kai Asakura: From Street Fighting to the UFC"
     },
@@ -697,5 +697,5 @@
       "title": "サザエさんの家族は、現代の収入で生活できるのか？"
     }
   ],
-  "updated": "2026-12-20T08:08:00+09:00"
+  "updated": "2026-12-20T13:05:00+09:00"
 }
