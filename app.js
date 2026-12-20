@@ -67,8 +67,8 @@ const EXPECTED_BY_DOW = { 0: [], 1: ["fareast"], 2: ["puroresu"], 3: [], 4: ["fa
 const EXPECTED_BY_DOW_2027 = { 0: [], 1: ["fareast", "puroresu"], 2: ["moshimo"], 3: ["puroresu"], 4: ["fareast", "moshimo"], 5: ["puroresu"], 6: ["moshimo"] };
 const SCHEDULE_2027_START = "2027-01-01";
 const MISSING_START = "2026-11-24";
-/* 対象外の枠：2026-12-01 east は第3話を 12/2 19:00 へ予約し直し済みのため未登録にしない（2026-12-02 レイナ指示「新しい予約したんだからいい」） */
-const MISSING_EXEMPT = { "2026-12-01|east": true };
+/* 対象外の枠：2026-12-01 east は第3話を 12/2 19:00 へ予約し直し済みのため未登録にしない（2026-12-02 レイナ指示「新しい予約したんだからいい」）。2026-12-18 puroresu は第6話を 12/20 へ移動済みのため未登録にしない（2026-12-20 レイナ指示） */
+const MISSING_EXEMPT = { "2026-12-01|east": true, "2026-12-18|puroresu": true };
 let calCursor = null;           // {y, m} 表示中の月（mは0始まり）
 let boardDataCache = null, boardStatsCache = null;
 function ymdOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
