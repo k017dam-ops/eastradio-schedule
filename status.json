@@ -428,7 +428,7 @@
       "ch": "moshimo",
       "date": "2026-12-30",
       "ep": 7,
-      "status": "script_done",
+      "status": "scheduled",
       "time": "19:00",
       "title": "初夢を自由に操ることは科学的に可能なのか？ 宣伝Shorts"
     },
@@ -730,9 +730,9 @@
     },
     {
       "ch": "fareast",
+      "date": "2026-12-31",
       "ep": 10,
       "status": "script_done",
-      "date": "2026-12-31",
       "time": "11:00",
       "title": "Shinya Aoki: The Final Fight of Japan's Submission Master Shorts"
     }
