@@ -773,7 +773,7 @@
       "ch": "rin",
       "date": "2026-12-24",
       "ep": 5,
-      "status": "audio",
+      "status": "assembled",
       "time": "19:00",
       "title": "サンタが来るまで 予告編Shorts"
     },
@@ -781,7 +781,7 @@
       "ch": "rin",
       "date": "2026-12-25",
       "ep": 5,
-      "status": "audio",
+      "status": "assembled",
       "time": "19:00",
       "title": "RIN（リン）– サンタが来るまで"
     },
@@ -789,10 +789,10 @@
       "ch": "rin",
       "date": "2026-12-26",
       "ep": 5,
-      "status": "audio",
+      "status": "assembled",
       "time": "19:00",
       "title": "サンタが来るまで 宣伝用Shorts"
     }
   ],
-  "updated": "2026-12-22T05:18:21+09:00"
+  "updated": "2026-12-22T06:12:09+09:00"
 }
