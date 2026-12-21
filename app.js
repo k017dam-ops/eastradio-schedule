@@ -112,10 +112,16 @@ function publishedText(e) {
   if (isOverdue(e)) return "要確認（公開時刻を過ぎても未確認）";
   return "未公開（予定）";
 }
+function viewsForEpisode(e, stats) {
+  if (!stats || !stats.views) return null;
+  if (e.vid && stats.views["vid:" + e.vid] !== undefined) return stats.views["vid:" + e.vid];
+  return stats.views[e.ch + ":" + e.ep];
+}
+
 function detailHtmlForEpisode(e, stats) {
   const c = CHANNELS[e.ch] || { label: e.ch };
   const st = statusOf(e);
-  const views = stats && stats.views ? stats.views[e.ch + ":" + e.ep] : null;
+  const views = viewsForEpisode(e, stats);
   const d = fmtDate(e.date);
   return '<div class="detailcard" style="border-left:6px solid ' + (c.bar || "#999") + '">' +
     '<div class="dtitle">' + esc(c.label) + " 第" + esc(e.ep) + "話</div>" +
@@ -222,7 +228,7 @@ function renderPublishList(items, stats) {
   if (!dated.length) { box.innerHTML = '<p class="muted">公開日が決まっている話はありません。</p>'; return; }
   box.innerHTML = dated.map(e => {
     const c = CHANNELS[e.ch] || {}; const st = statusOf(e);
-    const views = stats && stats.views ? stats.views[e.ch + ":" + e.ep] : null;
+    const views = viewsForEpisode(e, stats);
     return '<button type="button" class="pubrow" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '">' +
       '<span class="pubtop"><span class="pubdate">' + esc(fmtDate(e.date) || e.date) + " " + esc(e.time || "19:00") + "</span>" + statusChipHtml(st) + "</span>" +
       '<span class="pubchan" style="color:' + (c.fg || "#111827") + '">' + esc(c.label || e.ch) + " 第" + esc(e.ep) + "話</span>" +
@@ -309,7 +315,7 @@ function renderBoard(data, notice, stats) {
     html += group.map(e => {
       const st = statusOf(e);
       const d = fmtDate(e.date);
-      const views = stats && stats.views ? stats.views[e.ch + ":" + e.ep] : null;
+      const views = viewsForEpisode(e, stats);
       return '<div class="eprow">' +
         '<div class="eptop">' +
         '<span class="epno" style="color:' + c.fg + '">第' + esc(e.ep) + '話</span>' +
