@@ -738,7 +738,7 @@
       "ch": "fareast",
       "date": "2026-12-31",
       "ep": 10,
-      "status": "script_done",
+      "status": "scheduled",
       "time": "11:00",
       "title": "Shinya Aoki: The Final Fight of Japan's Submission Master Shorts"
     },
@@ -794,5 +794,5 @@
       "title": "クリスマスソング（新曲） 宣伝用Shorts"
     }
   ],
-  "updated": "2026-12-21T21:21:00+09:00"
+  "updated": "2026-12-22T04:37:00+09:00"
 }
