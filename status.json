@@ -764,26 +764,26 @@
       "ch": "rin",
       "date": "2026-12-24",
       "ep": 5,
-      "status": "scheduled",
+      "status": "audio",
       "time": "19:00",
-      "title": "12.25 MHz 予告編Shorts"
+      "title": "クリスマスソング（新曲） 予告編Shorts"
     },
     {
       "ch": "rin",
       "date": "2026-12-25",
       "ep": 5,
-      "status": "scheduled",
+      "status": "audio",
       "time": "19:00",
-      "title": "RIN（リン）– 12.25 MHz"
+      "title": "RIN（リン）– クリスマスソング（新曲）"
     },
     {
       "ch": "rin",
       "date": "2026-12-26",
       "ep": 5,
-      "status": "scheduled",
+      "status": "audio",
       "time": "19:00",
-      "title": "12.25 MHz 宣伝用Shorts"
+      "title": "クリスマスソング（新曲） 宣伝用Shorts"
     }
   ],
-  "updated": "2026-12-21T18:00:09+09:00"
+  "updated": "2026-12-21T19:23:10+09:00"
 }
