@@ -694,19 +694,19 @@
     },
     {
       "ch": "puroresu",
-      "date": null,
+      "date": "2026-12-31",
       "ep": "特別編2",
-      "status": "cancelled",
-      "time": "",
+      "status": "scheduled",
+      "time": "12:00",
       "title": "青木真也が、青木真也であるために。",
       "vid": "MhIFQqYA7mc"
     },
     {
       "ch": "puroresu",
-      "date": null,
+      "date": "2026-12-30",
       "ep": "特別編2",
-      "status": "cancelled",
-      "time": "",
+      "status": "scheduled",
+      "time": "19:00",
       "title": "青木真也が、青木真也であるために。 宣伝Shorts",
       "vid": "ATkuFFfqmrw"
     },
@@ -882,5 +882,5 @@
       "vid": "AMX24wBTxCQ"
     }
   ],
-  "updated": "2026-12-26T15:26+09:00"
+  "updated": "2026-12-26T15:32+09:00"
 }
