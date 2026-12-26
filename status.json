@@ -903,33 +903,6 @@
       "ch": "rin",
       "date": "2027-02-12",
       "ep": 13,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "リバース 予告編Shorts",
-      "vid": "stAUHfcVfF0"
-    },
-    {
-      "ch": "rin",
-      "date": "2027-02-13",
-      "ep": 13,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "RIN（リン）– リバース",
-      "vid": "ijEDvnzGpBM"
-    },
-    {
-      "ch": "rin",
-      "date": "2027-02-14",
-      "ep": 13,
-      "status": "scheduled",
-      "time": "19:00",
-      "title": "リバース 宣伝用Shorts",
-      "vid": "NlzykDobf6o"
-    },
-    {
-      "ch": "rin",
-      "date": "2027-02-19",
-      "ep": 14,
       "status": "assembled",
       "time": "19:00",
       "title": "ハートエラー 予告編Shorts",
@@ -937,8 +910,8 @@
     },
     {
       "ch": "rin",
-      "date": "2027-02-20",
-      "ep": 14,
+      "date": "2027-02-13",
+      "ep": 13,
       "status": "assembled",
       "time": "19:00",
       "title": "RIN（リン）– ハートエラー",
@@ -946,13 +919,40 @@
     },
     {
       "ch": "rin",
-      "date": "2027-02-21",
-      "ep": 14,
+      "date": "2027-02-14",
+      "ep": 13,
       "status": "assembled",
       "time": "19:00",
       "title": "ハートエラー 宣伝用Shorts",
       "vid": ""
+    },
+    {
+      "ch": "rin",
+      "date": "2027-02-19",
+      "ep": 14,
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "リバース 予告編Shorts",
+      "vid": "stAUHfcVfF0"
+    },
+    {
+      "ch": "rin",
+      "date": "2027-02-20",
+      "ep": 14,
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "RIN（リン）– リバース",
+      "vid": "ijEDvnzGpBM"
+    },
+    {
+      "ch": "rin",
+      "date": "2027-02-21",
+      "ep": 14,
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "リバース 宣伝用Shorts",
+      "vid": "NlzykDobf6o"
     }
   ],
-  "updated": "2026-12-26T23:18:39+09:00"
+  "updated": "2026-12-26T23:20:30+09:00"
 }
