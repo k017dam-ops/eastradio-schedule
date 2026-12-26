@@ -19,6 +19,7 @@ const STATUSES = {
   unlisted:       { label: "限定公開中",     dot: "#a855f7", chipBg: "#f3e8ff", chipFg: "#6b21a8" },
   scheduled:      { label: "公開予約中",     dot: "#22c55e", chipBg: "#dcfce7", chipFg: "#166534" },
   published:      { label: "公開済み",       dot: "#ffffff", ring: "#9ca3af", chipBg: "#15803d", chipFg: "#ffffff" },
+  cancelled:      { label: "没（公開中止）", dot: "#6b7280", chipBg: "#e5e7eb", chipFg: "#374151" },
   unknown:        { label: "未確認",         dot: "#9ca3af", chipBg: "#e5e7eb", chipFg: "#374151" }
 };
 function statusChipHtml(st) {
