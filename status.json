@@ -711,6 +711,24 @@
       "vid": "ATkuFFfqmrw"
     },
     {
+      "ch": "puroresu",
+      "date": "2027-01-01",
+      "ep": "特別編3",
+      "status": "scheduled",
+      "time": "17:00",
+      "title": "藤原喜明 ― 雪の札幌【プロレス浪漫飛行 特別編】",
+      "vid": "1oQ4z4njOfU"
+    },
+    {
+      "ch": "puroresu",
+      "date": "2027-01-01",
+      "ep": "特別編3",
+      "status": "scheduled",
+      "time": "19:00",
+      "title": "藤原喜明 ― 雪の札幌 宣伝Shorts",
+      "vid": "tvhGI-RePDA"
+    },
+    {
       "ch": "rin",
       "date": "2026-12-29",
       "ep": 7,
@@ -882,5 +900,5 @@
       "vid": "AMX24wBTxCQ"
     }
   ],
-  "updated": "2026-12-26T15:32+09:00"
+  "updated": "2026-12-26T16:55+09:00"
 }
