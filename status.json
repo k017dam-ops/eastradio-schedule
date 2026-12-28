@@ -1065,6 +1065,33 @@
   },
   {
    "ch": "rin",
+   "date": "2027-03-19",
+   "ep": 18,
+   "status": "assembled",
+   "time": "19:00",
+   "title": "また明日って 予告編Shorts",
+   "vid": ""
+  },
+  {
+   "ch": "rin",
+   "date": "2027-03-20",
+   "ep": 18,
+   "status": "assembled",
+   "time": "19:00",
+   "title": "RIN（リン）– また明日って",
+   "vid": ""
+  },
+  {
+   "ch": "rin",
+   "date": "2027-03-21",
+   "ep": 18,
+   "status": "assembled",
+   "time": "19:00",
+   "title": "また明日って 宣伝用Shorts",
+   "vid": ""
+  },
+  {
+   "ch": "rin",
    "date": "2027-03-26",
    "ep": 19,
    "status": "scheduled",
@@ -1091,5 +1118,5 @@
    "vid": "Esj-TKc8oYw"
   }
  ],
- "updated": "2026-12-28T12:25:21+09:00"
+ "updated": "2026-12-28T13:52:00+09:00"
 }
