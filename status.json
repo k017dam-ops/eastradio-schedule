@@ -438,9 +438,10 @@
    "ch": "moshimo",
    "date": "2027-01-09",
    "ep": 10,
-   "status": "assembled",
+   "status": "scheduled",
    "time": "17:00",
-   "title": "人類が滅亡した後、最後まで動き続ける機械は何なのか？"
+   "title": "人類が滅亡した後、最後まで動き続ける機械は何なのか？",
+   "vid": "JL7V_Mvlmow"
   },
   {
    "ch": "moshimo",
@@ -1118,5 +1119,5 @@
    "vid": "Esj-TKc8oYw"
   }
  ],
- "updated": "2026-12-28T13:52:00+09:00"
+ "updated": "2026-12-28T14:36:28+09:00"
 }
