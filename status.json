@@ -414,7 +414,7 @@
    "ch": "puroresu",
    "date": "2027-01-13",
    "ep": 13,
-   "status": "script_writing",
+   "status": "audio",
    "time": "17:00",
    "title": "顔面蹴撃事件"
   },
@@ -594,7 +594,7 @@
    "ep": 7,
    "status": "scheduled",
    "time": "19:00",
-   "title": "なぜプロレスラーは、総合格闘技に挑んだのか。――僕らが彼らに背負わせたもの Shorts",
+   "title": "【プロレス浪漫飛行】高田延彦とヒクソン、29年越しの黒帯",
    "vid": "nLuZ-uwpOUQ"
   },
   {
@@ -1136,7 +1136,34 @@
    "time": "19:00",
    "title": "【空想科学特区】人類が滅亡した後、最後まで動き続ける機械は何なのか？｜第10話 予告編",
    "vid": "nqcyTuAt_uc"
+  },
+  {
+   "ch": "rin",
+   "date": "2027-04-02",
+   "ep": 20,
+   "status": "assembled",
+   "time": "19:00",
+   "title": "BURNOUT 予告編Shorts",
+   "vid": ""
+  },
+  {
+   "ch": "rin",
+   "date": "2027-04-03",
+   "ep": 20,
+   "status": "assembled",
+   "time": "19:00",
+   "title": "RIN（リン）– BURNOUT",
+   "vid": ""
+  },
+  {
+   "ch": "rin",
+   "date": "2027-04-04",
+   "ep": 20,
+   "status": "assembled",
+   "time": "19:00",
+   "title": "BURNOUT 宣伝用Shorts",
+   "vid": ""
   }
  ],
- "updated": "2026-12-29T05:21:00+09:00"
+ "updated": "2026-12-29T08:34:54+09:00"
 }
