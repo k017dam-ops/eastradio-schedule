@@ -398,7 +398,7 @@
    "ch": "puroresu",
    "date": "2027-01-08",
    "ep": 11,
-   "status": "audio",
+   "status": "assembled",
    "time": "17:00",
    "title": "僕らは活字プロレスに熱狂した。"
   },
@@ -1138,5 +1138,5 @@
    "vid": "nqcyTuAt_uc"
   }
  ],
- "updated": "2026-12-28T22:35:00+09:00"
+ "updated": "2026-12-29T05:21:00+09:00"
 }
