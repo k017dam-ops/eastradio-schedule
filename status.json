@@ -328,9 +328,10 @@
    "ch": "puroresu",
    "date": "2027-01-04",
    "ep": 9,
-   "status": "assembled",
+   "status": "scheduled",
    "time": "17:00",
-   "title": "なぜプロレスラーは身体を大きくしなくなったのか――強さの象徴は、どう変わったのか"
+   "title": "なぜプロレスラーは身体を大きくしなくなったのか",
+   "vid": "l1GmWE3d1xQ"
   },
   {
    "ch": "moshimo",
@@ -1128,5 +1129,5 @@
    "vid": "OyzFfqxSzoU"
   }
  ],
- "updated": "2026-12-28T17:19:26+09:00"
+ "updated": "2026-12-28T20:58:56+09:00"
 }
