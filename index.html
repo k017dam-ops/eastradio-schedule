@@ -78,6 +78,13 @@ input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #9
 .pubchan{font-size:14px;font-weight:700;margin-top:10px}
 .pubrow .eptitle{margin-top:3px}
 .pubrow .epviews{margin-top:7px}
+.nextcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dde1e7;border-left:10px solid #999;border-radius:14px;padding:16px;margin-bottom:14px;cursor:pointer}
+.nextdate{font-size:21px;font-weight:800;color:#1e3a4c}
+.nextdate .todaybadge{background:#dc2626;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:3px}
+.nextchan{font-size:16px;font-weight:800;margin-top:8px}
+.nextcard .eptitle{font-size:18px;margin-top:4px}
+.nextmeta{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+#boardNotice{display:block;background:none;border:none;color:#4b5563;font-size:12.5px;padding:0;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -93,6 +100,8 @@ input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #9
     </header>
     <div id="boardNotice"></div>
     <button class="update btn-update bigupdate" type="button">↻ 更新する</button>
+    <h2>今日・これから公開されるもの</h2>
+    <div id="upNextList"></div>
     <h2>月間公開カレンダー</h2>
     <div class="calnav">
       <button id="calPrev" class="mini" type="button">‹ 前月</button>
@@ -104,14 +113,14 @@ input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #9
     <div class="calweek"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
     <div id="calGrid" class="calgrid"></div>
     <div class="legend">
-      <span><i style="background:#22c55e"></i>Far East RADIO 045</span>
       <span><i style="background:#dc2626"></i>プロレス浪漫飛行</span>
       <span><i style="background:#4338ca"></i>空想科学特区</span>
+      <span><i style="background:#c026d3"></i>リン</span>
     </div>
     <div id="calDetail" style="display:none"></div>
-    <h2>公開予定一覧（公開日順）</h2>
+    <h2>公開予定一覧（今日以降・公開日順）</h2>
     <div id="publishList"></div>
-    <h2>制作進捗一覧（公開済みを除く）</h2>
+    <h2>制作進捗一覧（制作中のみ）</h2>
     <div id="episodeList"></div>
   </section>
 

@@ -30,10 +30,10 @@ const CHANNELS = {
   fareast: { label: "Far East RADIO 045", bg: "#dcfce7", fg: "#166534", bar: "#22c55e", color: "#22c55e", tint: "rgba(34,197,94,.16)", sub: "英語 ・ 月曜／木曜 9:00" },
   shinen:  { label: "時代の暗渠",         bg: "#f3e8ff", fg: "#6b21a8", bar: "#a855f7", color: "#a855f7", tint: "rgba(168,85,247,.18)", sub: "歴史ドキュメンタリー ・ 水曜／土曜 19:00" },
   cross:   { label: "EAST CROSS",         bg: "#fef3c7", fg: "#92400e", bar: "#f59e0b", color: "#f59e0b", tint: "rgba(245,158,11,.16)", sub: "準備中" },
-  puroresu:{ label: "プロレス浪漫飛行",   bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレス ・ 火曜／金曜 17:00（〜2026年）／月曜／水曜／金曜 17:00（2027年〜）" },
-  shikaku: { label: "真実の死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" },
-  moshimo: { label: "空想科学特区",       bg: "#e0e7ff", fg: "#312e81", bar: "#4338ca", color: "#4338ca", tint: "rgba(67,56,202,.16)", sub: "日本語 ・ 水曜／土曜 17:00（〜2026年）／火曜／木曜／土曜 17:00（2027年〜）" },
-  rin:     { label: "リン -Rin Official-", bg: "#fae8ff", fg: "#701a75", bar: "#c026d3", color: "#c026d3", tint: "rgba(192,38,211,.16)", sub: "音楽 ・ 不定期公開 ／ 作業用BGM（約120分）も制作予定" }
+  puroresu:{ label: "プロレス浪漫飛行",   short: "プロレス",   bg: "#fee2e2", fg: "#991b1b", bar: "#dc2626", color: "#dc2626", tint: "rgba(220,38,38,.16)", sub: "日本語 ・ プロレス ・ 火曜／金曜 17:00（〜2026年）／月曜／水曜／金曜 17:00（2027年〜）" },
+  shikaku: { label: "真実の死角",         short: "死角",         bg: "#e2e8f0", fg: "#0f172a", bar: "#334155", color: "#334155", tint: "rgba(51,65,85,.16)", sub: "日本語 ・ 未解決事件ドキュメンタリー ・ 日曜" },
+  moshimo: { label: "空想科学特区",       short: "空想",       bg: "#e0e7ff", fg: "#312e81", bar: "#4338ca", color: "#4338ca", tint: "rgba(67,56,202,.16)", sub: "日本語 ・ 水曜／土曜 17:00（〜2026年）／火曜／木曜／土曜 17:00（2027年〜）" },
+  rin:     { label: "リン -Rin Official-", short: "リン", bg: "#fae8ff", fg: "#701a75", bar: "#c026d3", color: "#c026d3", tint: "rgba(192,38,211,.16)", sub: "音楽 ・ 不定期公開 ／ 作業用BGM（約120分）も制作予定" }
 };
 const CHANNEL_ORDER = ["east", "fareast", "shinen", "cross", "puroresu", "shikaku", "moshimo", "rin"];
 /* 廃止済みチャンネル（2026-12-05 レイナ決定で shinen・shikaku も廃止）：主一覧と公開予定一覧に出さない。データ自体は残し、カレンダーには残る */
@@ -140,10 +140,19 @@ function showDetail(html) {
   box.style.display = "";
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-function showEpisodeDetail(ch, ep) {
+function showEpisodeDetail(ch, ep, date, time) {
   const items = (boardDataCache && boardDataCache.episodes) || [];
-  const e = items.find(x => x && x.ch === ch && Number(x.ep) === Number(ep));
+  /* リンのように同じ話数に予告・本編・宣伝の3件がある場合があるため、日時でも絞り込む（先頭の1件だけ開いてしまう不具合の修正） */
+  let e = null;
+  if (date) {
+    const cands = items.filter(x => x && x.ch === ch && String(x.ep) === String(ep) && x.date === date);
+    e = cands.find(x => !time || x.time === time) || cands[0] || null;
+  }
+  if (!e) e = items.find(x => x && x.ch === ch && String(x.ep) === String(ep));
   if (e) showDetail(detailHtmlForEpisode(e, boardStatsCache));
+}
+function detailClick(el) {
+  showEpisodeDetail(el.getAttribute("data-ch"), el.getAttribute("data-ep"), el.getAttribute("data-date"), el.getAttribute("data-time"));
 }
 function showMissingDetail(ymd, ch) {
   const c = CHANNELS[ch] || { label: ch };
@@ -178,7 +187,8 @@ function renderCalendar(items) {
     let chips = eps.map(e => {
       const c = CHANNELS[e.ch] || {};
       /* 警告文言（要確認）はカレンダーに出さない。状態の詳細はタップ先の詳細で確認できる */
-      return '<button type="button" class="calchip" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" style="background:' + (c.tint || "#333") + ";color:" + (c.fg || "#111") + ";border-left:4px solid " + (c.bar || "#999") + '">#' + esc(e.ep) + (e.status === "published" ? " 公開済" : "") + "</button>";
+      const kind = /Shorts/.test(e.title || "") ? "Shorts" : "本編";
+      return '<button type="button" class="calchip" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" data-date="' + esc(e.date || "") + '" data-time="' + esc(e.time || "") + '" style="background:' + (c.tint || "#333") + ";color:" + (c.fg || "#111") + ";border-left:4px solid " + (c.bar || "#999") + '">' + esc(c.short || c.label || e.ch) + esc(e.ep) + " " + kind + (e.status === "published" ? " 公開済" : "") + "</button>";
     }).join("");
     if (inMonth || eps.length) {
       chips += (miss[ymd] || []).filter(ch => inMonth).map(ch => {
@@ -191,7 +201,7 @@ function renderCalendar(items) {
   }
   const grid = document.getElementById("calGrid");
   grid.innerHTML = html;
-  grid.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => showEpisodeDetail(b.getAttribute("data-ch"), b.getAttribute("data-ep"))));
+  grid.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => detailClick(b)));
   grid.querySelectorAll("[data-miss]").forEach(b => b.addEventListener("click", () => { const p = b.getAttribute("data-miss").split("|"); showMissingDetail(p[0], p[1]); }));
 }
 function computeWarnings(items) {
@@ -222,22 +232,44 @@ function renderWarnings(items) {
       '<span class="warntext">' + esc(w.text) + "</span></div>";
   }).join("");
 }
+function renderUpNext(items, stats) {
+  const box = document.getElementById("upNextList");
+  if (!box) return;
+  const t = todayYmd();
+  const next = items.filter(e => e && e.date && e.date >= t && e.status !== "published" && e.status !== "cancelled" && !ABOLISHED_CH.includes(e.ch))
+    .slice().sort((a, b) => String(a.date + (a.time || "")).localeCompare(String(b.date + (b.time || ""))) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch)).slice(0, 10);
+  if (!next.length) { box.innerHTML = '<p class="muted">これからの公開予定はありません。</p>'; return; }
+  box.innerHTML = next.map(e => {
+    const c = CHANNELS[e.ch] || {}; const st = statusOf(e);
+    const views = viewsForEpisode(e, stats);
+    return '<button type="button" class="nextcard" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" data-date="' + esc(e.date || "") + '" data-time="' + esc(e.time || "") + '" style="border-left-color:' + (c.bar || "#999") + '">' +
+      '<span class="nextdate">' + esc(fmtDate(e.date) || e.date) + " " + esc(e.time || "19:00") + (e.date === t ? '<span class="todaybadge">今日</span>' : "") + "</span>" +
+      '<span class="nextchan" style="color:' + (c.fg || "#111827") + '">' + esc(c.label || e.ch) + " 第" + esc(e.ep) + "話</span>" +
+      (e.title ? '<span class="eptitle">' + esc(e.title) + "</span>" : "") +
+      '<span class="nextmeta">' + statusChipHtml(st) +
+      (Number.isSafeInteger(views) && views >= 0 ? '<span class="epviews">▶ ' + views.toLocaleString("ja-JP") + "回</span>" : "") + "</span>" +
+      "</button>";
+  }).join("");
+  box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => detailClick(b)));
+}
 function renderPublishList(items, stats) {
   const box = document.getElementById("publishList");
-  /* 廃止済みチャンネルは主一覧に出さない（データ自体は残し、カレンダーには残る） */
-  const dated = items.filter(e => e && e.date && !ABOLISHED_CH.includes(e.ch)).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch));
-  if (!dated.length) { box.innerHTML = '<p class="muted">公開日が決まっている話はありません。</p>'; return; }
+  /* 廃止済みチャンネルは主一覧に出さない（データ自体は残し、カレンダーには残る）。
+     過去の公開済みは一覧に出さない（カレンダーで見られる）。2026-12-29 レイナ「見にくい」への対応 */
+  const t = todayYmd();
+  const dated = items.filter(e => e && e.date && e.date >= t && e.status !== "cancelled" && !ABOLISHED_CH.includes(e.ch)).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch));
+  if (!dated.length) { box.innerHTML = '<p class="muted">今日以降の公開予定はありません。</p>'; return; }
   box.innerHTML = dated.map(e => {
     const c = CHANNELS[e.ch] || {}; const st = statusOf(e);
     const views = viewsForEpisode(e, stats);
-    return '<button type="button" class="pubrow" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '">' +
+    return '<button type="button" class="pubrow" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" data-date="' + esc(e.date || "") + '" data-time="' + esc(e.time || "") + '">' +
       '<span class="pubtop"><span class="pubdate">' + esc(fmtDate(e.date) || e.date) + " " + esc(e.time || "19:00") + "</span>" + statusChipHtml(st) + "</span>" +
       '<span class="pubchan" style="color:' + (c.fg || "#111827") + '">' + esc(c.label || e.ch) + " 第" + esc(e.ep) + "話</span>" +
       (e.title ? '<span class="eptitle">' + esc(e.title) + "</span>" : "") +
       (Number.isSafeInteger(views) && views >= 0 ? '<span class="epviews">▶ ' + views.toLocaleString("ja-JP") + "回</span>" : "") +
       "</button>";
   }).join("");
-  box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => showEpisodeDetail(b.getAttribute("data-ch"), b.getAttribute("data-ep"))));
+  box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => detailClick(b)));
 }
 
 /* ----- 最新版へ更新（古い版の残りを消して読み直す） ----- */
@@ -295,16 +327,19 @@ function renderBoard(data, notice, stats) {
     document.getElementById("calGrid").innerHTML = "";
     const wb = document.getElementById("warnBox"); if (wb) wb.innerHTML = "";
     document.getElementById("publishList").innerHTML = "";
+    const un = document.getElementById("upNextList"); if (un) un.innerHTML = "";
     if (upd) upd.textContent = "";
     return;
   }
   renderCalendar(items);
   renderWarnings(items);
+  renderUpNext(items, stats);
   renderPublishList(items, stats);
   /* 制作進捗一覧：公開済みは除外する（公開履歴はカレンダーと公開予定一覧に残る。2026-12-02 友依頼）
      廃止済みの east も主一覧から外す（2026-12-05 レイナ指示。データ自体は残し、カレンダーには残る）
      一覧の各カードに出すのは 話数・タイトル・状態チップ・公開日・再生数 だけ */
-  const visible = items.filter(e => e && e.status !== "published" && !ABOLISHED_CH.includes(e.ch));
+  /* 予約済みは上の「今日・これから」と「公開予定一覧」に出るので、ここは制作中だけに絞る（二重表示をなくす） */
+  const visible = items.filter(e => e && e.status !== "published" && e.status !== "scheduled" && e.status !== "cancelled" && !ABOLISHED_CH.includes(e.ch));
   let html = "";
   for (const key of CHANNEL_ORDER) {
     if (ABOLISHED_CH.includes(key)) continue;
