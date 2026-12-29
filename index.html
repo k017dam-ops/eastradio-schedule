@@ -84,6 +84,13 @@ input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #9
 .nextchan{font-size:16px;font-weight:800;margin-top:8px}
 .nextcard .eptitle{font-size:18px;margin-top:4px}
 .nextmeta{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.viewrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #dde1e7;border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.viewmain{flex:1;min-width:0}
+.viewdate{font-size:13px;font-weight:700;color:#4b5563}
+.viewchan{font-size:14px;font-weight:800;margin-top:2px}
+.viewrow .eptitle{font-size:15px;margin-top:2px}
+.viewnum{font-size:22px;font-weight:800;color:#1e3a4c;white-space:nowrap}
+.viewnum small{font-size:13px;font-weight:700}
 #boardNotice{display:block;background:none;border:none;color:#4b5563;font-size:12.5px;padding:0;margin-bottom:10px}
 </style>
 </head>
@@ -102,6 +109,8 @@ input,select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid #9
     <button class="update btn-update bigupdate" type="button">↻ 更新する</button>
     <h2>今日・これから公開されるもの</h2>
     <div id="upNextList"></div>
+    <h2>公開済みの再生数</h2>
+    <div id="viewsList"></div>
     <h2>月間公開カレンダー</h2>
     <div class="calnav">
       <button id="calPrev" class="mini" type="button">‹ 前月</button>

@@ -252,6 +252,29 @@ function renderUpNext(items, stats) {
   }).join("");
   box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => detailClick(b)));
 }
+function renderViewsList(items, stats) {
+  const box = document.getElementById("viewsList");
+  if (!box) return;
+  /* 公開済みの再生数はここにまとめて出す（2026-12-29 レイナ「再生数がわからん」への対応）。
+     新しい順。再生数がまだ記録されていないものは「再生数：未記録」と明示する */
+  const pub = items.filter(e => e && e.status === "published" && !ABOLISHED_CH.includes(e.ch))
+    .slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.time || "").localeCompare(String(a.time || "")) || CHANNEL_ORDER.indexOf(a.ch) - CHANNEL_ORDER.indexOf(b.ch));
+  if (!pub.length) { box.innerHTML = '<p class="muted">公開済みの動画はまだありません。</p>'; return; }
+  box.innerHTML = pub.map(e => {
+    const c = CHANNELS[e.ch] || {};
+    const views = viewsForEpisode(e, stats);
+    const has = Number.isSafeInteger(views) && views >= 0;
+    return '<button type="button" class="viewrow" data-ch="' + esc(e.ch) + '" data-ep="' + esc(e.ep) + '" data-date="' + esc(e.date || "") + '" data-time="' + esc(e.time || "") + '">' +
+      '<span class="viewmain">' +
+      '<span class="viewdate">' + esc(fmtDate(e.date) || e.date || "日付不明") + " " + esc(e.time || "") + " 公開</span>" +
+      '<span class="viewchan" style="color:' + (c.fg || "#111827") + '">' + esc(c.label || e.ch) + " 第" + esc(e.ep) + "話</span>" +
+      (e.title ? '<span class="eptitle">' + esc(e.title) + "</span>" : "") +
+      "</span>" +
+      (has ? '<span class="viewnum">▶ ' + views.toLocaleString("ja-JP") + "<small> 回</small></span>" : '<span class="viewnum" style="font-size:14px;color:#6b7280">再生数：未記録</span>') +
+      "</button>";
+  }).join("");
+  box.querySelectorAll("[data-ep]").forEach(b => b.addEventListener("click", () => detailClick(b)));
+}
 function renderPublishList(items, stats) {
   const box = document.getElementById("publishList");
   /* 廃止済みチャンネルは主一覧に出さない（データ自体は残し、カレンダーには残る）。
@@ -328,12 +351,14 @@ function renderBoard(data, notice, stats) {
     const wb = document.getElementById("warnBox"); if (wb) wb.innerHTML = "";
     document.getElementById("publishList").innerHTML = "";
     const un = document.getElementById("upNextList"); if (un) un.innerHTML = "";
+    const vl = document.getElementById("viewsList"); if (vl) vl.innerHTML = "";
     if (upd) upd.textContent = "";
     return;
   }
   renderCalendar(items);
   renderWarnings(items);
   renderUpNext(items, stats);
+  renderViewsList(items, stats);
   renderPublishList(items, stats);
   /* 制作進捗一覧：公開済みは除外する（公開履歴はカレンダーと公開予定一覧に残る。2026-12-02 友依頼）
      廃止済みの east も主一覧から外す（2026-12-05 レイナ指示。データ自体は残し、カレンダーには残る）
