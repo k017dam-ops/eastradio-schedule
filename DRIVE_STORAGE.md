@@ -1,6 +1,6 @@
 # 完成動画等のDrive保存記録
 
-最終更新：2026-12-20（担当：モチ）
+最終更新：2026-12-29（担当：モチ）
 保存先：Google Drive「AI動画制作・非公開」（制限付き・所有者のみ）内の作品別フォルダ
 ルール：完成MP4・サムネイル・概要欄のDrive保存までを制作完了の条件とする（2026-12-20 友指示）。元ファイルは削除しない。重複保存しない。
 
@@ -10,6 +10,12 @@
 - puroresu_ep06_check720.mp4（確認用）：https://drive.google.com/file/d/1HHErExCKhE5niUoYyNrv91iv2ZDwAvnZ/view?usp=drivesdk（98,100,023 bytes、MD5一致）
 - thumbnail_ep06_B_rev_andre.png：https://drive.google.com/file/d/12RbpdhOZZxH-Ser8LAcEzzOJtldYiFjd/view?usp=drivesdk（924,818 bytes、MD5一致）
 - puroresu_ep06_upload_package.md（説明文・タグ・クレジット）：https://docs.google.com/document/d/1uhFq-itqpCYM3ekpI0lrxxFI0c0XL3oi/edit?usp=drivesdk&ouid=107696692360195119047&rtpof=true&sd=true（5,134 bytes、MD5一致）
+
+## プロレス浪漫飛行 第10話「なぜ昔のプロレスは怖かったのか」
+フォルダ：プロレス浪漫飛行_第10話_なぜ昔のプロレスは怖かったのか（ID: 1lTxpzELhPgncGfzY5rc37fI24Jx1e-6D）
+- master_ep10_v3_opfix3.mp4：https://drive.google.com/file/d/16Vn1Rw-FS6-fwRgVTu8MfQI3Wo19H9NX/view?usp=drivesdk（807,537,866 bytes、MD5一致）
+- thumbnail_ep10_v3.jpg：https://drive.google.com/file/d/1eQX6XMgNYuYfTTYKS4htqdxaWeClOrD8/view?usp=drivesdk（163,470 bytes、MD5一致）
+- description.txt（概要欄・最終文面）：https://drive.google.com/file/d/1RuHLfhNlXWsHmooXG6thJdu_4Xb346rK/view?usp=drivesdk（3,730 bytes、MD5一致）
 
 ## プロレス浪漫飛行 第8話
 フォルダ：https://drive.google.com/drive/folders/1QyFB3qme9-9y_1MdqhoJGWDSAcxmlnxO
