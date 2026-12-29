@@ -355,9 +355,10 @@
    "ch": "puroresu",
    "date": "2027-01-06",
    "ep": 10,
-   "status": "audio",
+   "status": "scheduled",
    "time": "17:00",
-   "title": "なぜ昔のプロレスは怖かったのか"
+   "title": "なぜ昔のプロレスは怖かったのか",
+   "vid": "LFbt8K2WrbY"
   },
   {
    "ch": "moshimo",
@@ -1165,5 +1166,5 @@
    "vid": ""
   }
  ],
- "updated": "2026-12-29T08:34:54+09:00"
+ "updated": "2026-12-29T13:18:51+09:00"
 }
